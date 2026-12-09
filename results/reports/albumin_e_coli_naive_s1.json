@@ -1,0 +1,444 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "CodonOpt",
+    "version": "1.0.0"
+  },
+  "generated_at": "2026-12-09 10:57:32",
+  "sequence": {
+    "name": "albumin",
+    "protein_length": 585,
+    "cds_length": 1755,
+    "protein": "DAHKSEVAHRFKDLGEENFKALVLIAFAQYLQQCPFEDHVKLVNEVTEFAKTCVADESAENCDKSLHTLFGDKLCTVATLRETYGEMADCCAKQEPERNECFLQHKDDNPNLPRLVRPEVDVMCTAFHDNEETFLKKYLYEIARRHPYFYAPELLFFAKRYKAAFTECCQAADKAACLLPKLDELRDEGKASSAKQRLKCASLQKFGERAFKAWAVARLSQRFPKAEFAEVSKLVTDLTKVHTECCHGDLLECADDRADLAKYICENQDSISSKLKECCEKPLLEKSHCIAEVENDEMPADLPSLAADFVESKDVCKNYAEAKDVFLGMFLYEYARRHPDYSVVLLLRLAKTYETTLEKCCAAADPHECYAKVFDEFKPLVEEPQNLIKQNCELFEQLGEYKFQNALLVRYTKKVPQVSTPTLVEVSRNLGKVGSKCCKHPEAKRMPCAEDYLSVVLNQLCVLHEKTPVSDRVTKCCTESLVNRRPCFSALEVDETYVPKEFNAETFTFHADICTLSEKERQIKKQTALVELVKHKPKATKEQLKAVMDDFAAFVEKCCKADDKETCFAEEGKKLVAASQAALGL",
+    "cds": "GATGCACATAAAAGCGAAGTTGCACATCGTTTTAAAGATCTGGGTGAAGAAAATTTTAAAGCACTGGTTCTGATTGCATTTGCACAGTATCTGCAGCAGTGTCCGTTTGAAGATCATGTTAAACTGGTTAATGAAGTTACCGAATTTGCAAAAACCTGTGTTGCAGATGAAAGCGCAGAAAATTGTGATAAAAGCCTGCATACCCTGTTTGGTGATAAACTGTGTACCGTTGCAACCCTGCGTGAAACCTATGGTGAAATGGCAGATTGTTGTGCAAAACAGGAACCGGAACGTAATGAATGTTTTCTGCAGCATAAAGATGATAATCCGAATCTGCCGCGTCTGGTTCGTCCGGAAGTTGATGTTATGTGTACCGCATTTCATGATAATGAAGAAACCTTTCTGAAAAAATATCTGTATGAAATTGCACGTCGTCATCCGTATTTTTATGCACCGGAACTGCTGTTTTTTGCAAAACGTTATAAAGCAGCATTTACCGAATGTTGTCAGGCAGCAGATAAAGCAGCATGTCTGCTGCCGAAACTGGATGAACTGCGTGATGAAGGTAAAGCAAGCAGCGCAAAACAGCGTCTGAAATGTGCAAGCCTGCAGAAATTTGGTGAACGTGCATTTAAAGCATGGGCAGTTGCACGTCTGAGCCAGCGTTTTCCGAAAGCAGAATTTGCAGAAGTTAGCAAACTGGTTACCGATCTGACCAAAGTTCATACCGAATGTTGTCATGGTGATCTGCTGGAATGTGCAGATGATCGTGCAGATCTGGCAAAATATATTTGTGAAAATCAGGATAGCATTAGCAGCAAACTGAAAGAATGTTGTGAAAAACCGCTGCTGGAAAAAAGCCATTGTATTGCAGAAGTTGAAAATGATGAAATGCCGGCAGATCTGCCGAGCCTGGCAGCAGATTTTGTTGAAAGCAAAGATGTTTGTAAAAATTATGCAGAAGCAAAAGATGTTTTTCTGGGTATGTTTCTGTATGAATATGCACGTCGTCATCCGGATTATAGCGTTGTTCTGCTGCTGCGTCTGGCAAAAACCTATGAAACCACCCTGGAAAAATGTTGTGCAGCAGCAGATCCGCATGAATGTTATGCAAAAGTTTTTGATGAATTTAAACCGCTGGTTGAAGAACCGCAGAATCTGATTAAACAGAATTGTGAACTGTTTGAACAGCTGGGTGAATATAAATTTCAGAATGCACTGCTGGTTCGTTATACCAAAAAAGTTCCGCAGGTTAGCACCCCGACCCTGGTTGAAGTTAGCCGTAATCTGGGTAAAGTTGGTAGCAAATGTTGTAAACATCCGGAAGCAAAACGTATGCCGTGTGCAGAAGATTATCTGAGCGTTGTTCTGAATCAGCTGTGTGTTCTGCATGAAAAAACCCCGGTTAGCGATCGTGTTACCAAATGTTGTACCGAAAGCCTGGTTAATCGTCGTCCGTGTTTTAGCGCACTGGAAGTTGATGAAACCTATGTTCCGAAAGAATTTAATGCAGAAACCTTTACCTTTCATGCAGATATTTGTACCCTGAGCGAAAAAGAACGTCAGATTAAAAAACAGACCGCACTGGTTGAACTGGTTAAACATAAACCGAAAGCAACCAAAGAACAGCTGAAAGCAGTTATGGATGATTTTGCAGCATTTGTTGAAAAATGTTGTAAAGCAGATGATAAAGAAACCTGTTTTGCAGAAGAAGGTAAAAAACTGGTTGCAGCAAGCCAGGCAGCACTGGGTCTG"
+  },
+  "run": {
+    "host": "e_coli",
+    "method": "naive",
+    "profile": "full",
+    "seed": 1,
+    "iterations": 0,
+    "runtime_s": 0.002,
+    "repair_moves": 0,
+    "initial_score": -169.716049,
+    "final_score": -169.716049,
+    "constraints_satisfied": false
+  },
+  "parameters": {
+    "gc_low": 0.4,
+    "gc_high": 0.6,
+    "forbidden_enzymes": "default",
+    "max_homopolymer": 5,
+    "gc_window_nt": 90,
+    "gc_window_step_nt": 30
+  },
+  "codon_table": {
+    "host": "e_coli",
+    "species": "Escherichia coli",
+    "taxid": "37762",
+    "source": "Kazusa Codon Usage Database (https://www.kazusa.or.jp/codon/)",
+    "source_url": "https://www.kazusa.or.jp/codon/cgi-bin/showcodon.cgi?species=37762&aa=1&style=N",
+    "fetched_at": "2026-12-09 10:40:24 UTC",
+    "n_cds": 8087,
+    "n_codons": 2330943
+  },
+  "metrics": {
+    "cai": 1.0,
+    "gc": 0.4170940170940171,
+    "gc_window_min": 0.32222222222222224,
+    "gc_window_max": 0.5,
+    "gc_window_violations": 19,
+    "gc_windows": [
+      {
+        "start": 1,
+        "end": 90,
+        "gc": 0.36666666666666664
+      },
+      {
+        "start": 31,
+        "end": 120,
+        "gc": 0.37777777777777777
+      },
+      {
+        "start": 61,
+        "end": 150,
+        "gc": 0.4111111111111111
+      },
+      {
+        "start": 91,
+        "end": 180,
+        "gc": 0.4111111111111111
+      },
+      {
+        "start": 121,
+        "end": 210,
+        "gc": 0.37777777777777777
+      },
+      {
+        "start": 151,
+        "end": 240,
+        "gc": 0.43333333333333335
+      },
+      {
+        "start": 181,
+        "end": 270,
+        "gc": 0.43333333333333335
+      },
+      {
+        "start": 211,
+        "end": 300,
+        "gc": 0.45555555555555555
+      },
+      {
+        "start": 241,
+        "end": 330,
+        "gc": 0.4111111111111111
+      },
+      {
+        "start": 271,
+        "end": 360,
+        "gc": 0.45555555555555555
+      },
+      {
+        "start": 301,
+        "end": 390,
+        "gc": 0.4222222222222222
+      },
+      {
+        "start": 331,
+        "end": 420,
+        "gc": 0.3888888888888889
+      },
+      {
+        "start": 361,
+        "end": 450,
+        "gc": 0.32222222222222224
+      },
+      {
+        "start": 391,
+        "end": 480,
+        "gc": 0.36666666666666664
+      },
+      {
+        "start": 421,
+        "end": 510,
+        "gc": 0.4
+      },
+      {
+        "start": 451,
+        "end": 540,
+        "gc": 0.4666666666666667
+      },
+      {
+        "start": 481,
+        "end": 570,
+        "gc": 0.4444444444444444
+      },
+      {
+        "start": 511,
+        "end": 600,
+        "gc": 0.4888888888888889
+      },
+      {
+        "start": 541,
+        "end": 630,
+        "gc": 0.4666666666666667
+      },
+      {
+        "start": 571,
+        "end": 660,
+        "gc": 0.5
+      },
+      {
+        "start": 601,
+        "end": 690,
+        "gc": 0.4777777777777778
+      },
+      {
+        "start": 631,
+        "end": 720,
+        "gc": 0.45555555555555555
+      },
+      {
+        "start": 661,
+        "end": 750,
+        "gc": 0.43333333333333335
+      },
+      {
+        "start": 691,
+        "end": 780,
+        "gc": 0.45555555555555555
+      },
+      {
+        "start": 721,
+        "end": 810,
+        "gc": 0.4111111111111111
+      },
+      {
+        "start": 751,
+        "end": 840,
+        "gc": 0.37777777777777777
+      },
+      {
+        "start": 781,
+        "end": 870,
+        "gc": 0.34444444444444444
+      },
+      {
+        "start": 811,
+        "end": 900,
+        "gc": 0.3888888888888889
+      },
+      {
+        "start": 841,
+        "end": 930,
+        "gc": 0.45555555555555555
+      },
+      {
+        "start": 871,
+        "end": 960,
+        "gc": 0.4111111111111111
+      },
+      {
+        "start": 901,
+        "end": 990,
+        "gc": 0.37777777777777777
+      },
+      {
+        "start": 931,
+        "end": 1020,
+        "gc": 0.35555555555555557
+      },
+      {
+        "start": 961,
+        "end": 1050,
+        "gc": 0.4444444444444444
+      },
+      {
+        "start": 991,
+        "end": 1080,
+        "gc": 0.45555555555555555
+      },
+      {
+        "start": 1021,
+        "end": 1110,
+        "gc": 0.45555555555555555
+      },
+      {
+        "start": 1051,
+        "end": 1140,
+        "gc": 0.3888888888888889
+      },
+      {
+        "start": 1081,
+        "end": 1170,
+        "gc": 0.4
+      },
+      {
+        "start": 1111,
+        "end": 1200,
+        "gc": 0.37777777777777777
+      },
+      {
+        "start": 1141,
+        "end": 1230,
+        "gc": 0.3888888888888889
+      },
+      {
+        "start": 1171,
+        "end": 1260,
+        "gc": 0.4
+      },
+      {
+        "start": 1201,
+        "end": 1290,
+        "gc": 0.4444444444444444
+      },
+      {
+        "start": 1231,
+        "end": 1320,
+        "gc": 0.43333333333333335
+      },
+      {
+        "start": 1261,
+        "end": 1350,
+        "gc": 0.4666666666666667
+      },
+      {
+        "start": 1291,
+        "end": 1380,
+        "gc": 0.43333333333333335
+      },
+      {
+        "start": 1321,
+        "end": 1410,
+        "gc": 0.4777777777777778
+      },
+      {
+        "start": 1351,
+        "end": 1440,
+        "gc": 0.4444444444444444
+      },
+      {
+        "start": 1381,
+        "end": 1470,
+        "gc": 0.4666666666666667
+      },
+      {
+        "start": 1411,
+        "end": 1500,
+        "gc": 0.4444444444444444
+      },
+      {
+        "start": 1441,
+        "end": 1530,
+        "gc": 0.4
+      },
+      {
+        "start": 1471,
+        "end": 1560,
+        "gc": 0.36666666666666664
+      },
+      {
+        "start": 1501,
+        "end": 1590,
+        "gc": 0.37777777777777777
+      },
+      {
+        "start": 1531,
+        "end": 1620,
+        "gc": 0.4111111111111111
+      },
+      {
+        "start": 1561,
+        "end": 1650,
+        "gc": 0.4
+      },
+      {
+        "start": 1591,
+        "end": 1680,
+        "gc": 0.34444444444444444
+      },
+      {
+        "start": 1621,
+        "end": 1710,
+        "gc": 0.3333333333333333
+      },
+      {
+        "start": 1651,
+        "end": 1740,
+        "gc": 0.36666666666666664
+      },
+      {
+        "start": 1666,
+        "end": 1755,
+        "gc": 0.4222222222222222
+      }
+    ],
+    "restriction_sites_total": 6,
+    "restriction_sites": [
+      {
+        "enzyme": "BglII",
+        "position": 36,
+        "strand": "+",
+        "site": "AGATCT"
+      },
+      {
+        "enzyme": "PstI",
+        "position": 91,
+        "strand": "+",
+        "site": "CTGCAG"
+      },
+      {
+        "enzyme": "PstI",
+        "position": 307,
+        "strand": "+",
+        "site": "CTGCAG"
+      },
+      {
+        "enzyme": "PstI",
+        "position": 607,
+        "strand": "+",
+        "site": "CTGCAG"
+      },
+      {
+        "enzyme": "BglII",
+        "position": 774,
+        "strand": "+",
+        "site": "AGATCT"
+      },
+      {
+        "enzyme": "BglII",
+        "position": 900,
+        "strand": "+",
+        "site": "AGATCT"
+      }
+    ],
+    "restriction_site_counts": {
+      "BglII": 3,
+      "PstI": 3
+    },
+    "longest_homopolymer": 6,
+    "longest_homopolymer_base": "A",
+    "longest_homopolymer_start": 406,
+    "homopolymer_excess": 7,
+    "homopolymer_runs": [
+      {
+        "base": "A",
+        "start": 406,
+        "length": 6
+      },
+      {
+        "base": "T",
+        "start": 466,
+        "length": 6
+      },
+      {
+        "base": "A",
+        "start": 854,
+        "length": 6
+      },
+      {
+        "base": "A",
+        "start": 1237,
+        "length": 6
+      },
+      {
+        "base": "A",
+        "start": 1394,
+        "length": 6
+      },
+      {
+        "base": "A",
+        "start": 1570,
+        "length": 6
+      },
+      {
+        "base": "A",
+        "start": 1717,
+        "length": 6
+      }
+    ]
+  },
+  "initial_metrics": {
+    "cai": 1.0,
+    "gc": 0.4170940170940171,
+    "gc_window_min": 0.32222222222222224,
+    "gc_window_max": 0.5,
+    "gc_window_violations": 19,
+    "restriction_sites_total": 6,
+    "restriction_site_counts": {
+      "BglII": 3,
+      "PstI": 3
+    },
+    "longest_homopolymer": 6,
+    "longest_homopolymer_base": "A",
+    "longest_homopolymer_start": 406,
+    "homopolymer_excess": 7
+  },
+  "convergence": [],
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-5.10.134-013.10.1.kangaroo.al8.x86_64-x86_64-with-glibc2.35"
+  }
+}

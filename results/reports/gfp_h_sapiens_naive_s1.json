@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "CodonOpt",
+    "version": "1.0.0"
+  },
+  "generated_at": "2026-12-09 10:57:32",
+  "sequence": {
+    "name": "gfp",
+    "protein_length": 238,
+    "cds_length": 714,
+    "protein": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTFSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK",
+    "cds": "ATGAGCAAGGGCGAGGAGCTGTTCACCGGCGTGGTGCCCATCCTGGTGGAGCTGGACGGCGACGTGAACGGCCACAAGTTCAGCGTGAGCGGCGAGGGCGAGGGCGACGCCACCTACGGCAAGCTGACCCTGAAGTTCATCTGCACCACCGGCAAGCTGCCCGTGCCCTGGCCCACCCTGGTGACCACCTTCAGCTACGGCGTGCAGTGCTTCAGCAGATACCCCGACCACATGAAGCAGCACGACTTCTTCAAGAGCGCCATGCCCGAGGGCTACGTGCAGGAGAGAACCATCTTCTTCAAGGACGACGGCAACTACAAGACCAGAGCCGAGGTGAAGTTCGAGGGCGACACCCTGGTGAACAGAATCGAGCTGAAGGGCATCGACTTCAAGGAGGACGGCAACATCCTGGGCCACAAGCTGGAGTACAACTACAACAGCCACAACGTGTACATCATGGCCGACAAGCAGAAGAACGGCATCAAGGTGAACTTCAAGATCAGACACAACATCGAGGACGGCAGCGTGCAGCTGGCCGACCACTACCAGCAGAACACCCCCATCGGCGACGGCCCCGTGCTGCTGCCCGACAACCACTACCTGAGCACCCAGAGCGCCCTGAGCAAGGACCCCAACGAGAAGAGAGACCACATGGTGCTGCTGGAGTTCGTGACCGCCGCCGGCATCACCCACGGCATGGACGAGCTGTACAAG"
+  },
+  "run": {
+    "host": "h_sapiens",
+    "method": "naive",
+    "profile": "full",
+    "seed": 1,
+    "iterations": 0,
+    "runtime_s": 0.0009,
+    "repair_moves": 0,
+    "initial_score": -214.763517,
+    "final_score": -214.763517,
+    "constraints_satisfied": false
+  },
+  "parameters": {
+    "gc_low": 0.4,
+    "gc_high": 0.6,
+    "forbidden_enzymes": "default",
+    "max_homopolymer": 5,
+    "gc_window_nt": 90,
+    "gc_window_step_nt": 30
+  },
+  "codon_table": {
+    "host": "h_sapiens",
+    "species": "Homo sapiens",
+    "taxid": "9606",
+    "source": "Kazusa Codon Usage Database (https://www.kazusa.or.jp/codon/)",
+    "source_url": "https://www.kazusa.or.jp/codon/cgi-bin/showcodon.cgi?species=9606&aa=1&style=N",
+    "fetched_at": "2026-12-09 10:40:24 UTC",
+    "n_cds": 93487,
+    "n_codons": 40662582
+  },
+  "metrics": {
+    "cai": 1.0,
+    "gc": 0.6092436974789915,
+    "gc_window_min": 0.4777777777777778,
+    "gc_window_max": 0.7,
+    "gc_window_violations": 11,
+    "gc_windows": [
+      {
+        "start": 1,
+        "end": 90,
+        "gc": 0.6444444444444445
+      },
+      {
+        "start": 31,
+        "end": 120,
+        "gc": 0.7
+      },
+      {
+        "start": 61,
+        "end": 150,
+        "gc": 0.6444444444444445
+      },
+      {
+        "start": 91,
+        "end": 180,
+        "gc": 0.7
+      },
+      {
+        "start": 121,
+        "end": 210,
+        "gc": 0.6444444444444445
+      },
+      {
+        "start": 151,
+        "end": 240,
+        "gc": 0.6444444444444445
+      },
+      {
+        "start": 181,
+        "end": 270,
+        "gc": 0.5888888888888889
+      },
+      {
+        "start": 211,
+        "end": 300,
+        "gc": 0.5555555555555556
+      },
+      {
+        "start": 241,
+        "end": 330,
+        "gc": 0.5666666666666667
+      },
+      {
+        "start": 271,
+        "end": 360,
+        "gc": 0.5777777777777777
+      },
+      {
+        "start": 301,
+        "end": 390,
+        "gc": 0.5666666666666667
+      },
+      {
+        "start": 331,
+        "end": 420,
+        "gc": 0.5777777777777777
+      },
+      {
+        "start": 361,
+        "end": 450,
+        "gc": 0.5333333333333333
+      },
+      {
+        "start": 391,
+        "end": 480,
+        "gc": 0.5444444444444444
+      },
+      {
+        "start": 421,
+        "end": 510,
+        "gc": 0.4777777777777778
+      },
+      {
+        "start": 451,
+        "end": 540,
+        "gc": 0.5444444444444444
+      },
+      {
+        "start": 481,
+        "end": 570,
+        "gc": 0.5777777777777777
+      },
+      {
+        "start": 511,
+        "end": 600,
+        "gc": 0.6777777777777778
+      },
+      {
+        "start": 541,
+        "end": 630,
+        "gc": 0.6666666666666666
+      },
+      {
+        "start": 571,
+        "end": 660,
+        "gc": 0.6444444444444445
+      },
+      {
+        "start": 601,
+        "end": 690,
+        "gc": 0.6444444444444445
+      },
+      {
+        "start": 625,
+        "end": 714,
+        "gc": 0.6111111111111112
+      }
+    ],
+    "restriction_sites_total": 0,
+    "restriction_sites": [],
+    "restriction_site_counts": {},
+    "longest_homopolymer": 5,
+    "longest_homopolymer_base": "C",
+    "longest_homopolymer_start": 557,
+    "homopolymer_excess": 0,
+    "homopolymer_runs": []
+  },
+  "initial_metrics": {
+    "cai": 1.0,
+    "gc": 0.6092436974789915,
+    "gc_window_min": 0.4777777777777778,
+    "gc_window_max": 0.7,
+    "gc_window_violations": 11,
+    "restriction_sites_total": 0,
+    "restriction_site_counts": {},
+    "longest_homopolymer": 5,
+    "longest_homopolymer_base": "C",
+    "longest_homopolymer_start": 557,
+    "homopolymer_excess": 0
+  },
+  "convergence": [],
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-5.10.134-013.10.1.kangaroo.al8.x86_64-x86_64-with-glibc2.35"
+  }
+}

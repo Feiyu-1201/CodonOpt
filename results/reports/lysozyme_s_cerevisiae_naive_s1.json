@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "CodonOpt",
+    "version": "1.0.0"
+  },
+  "generated_at": "2026-12-09 10:57:32",
+  "sequence": {
+    "name": "lysozyme",
+    "protein_length": 148,
+    "cds_length": 444,
+    "protein": "MKALIVLGLVLLSVTVQGKVFERCELARTLKRLGMDGYRGISLANWMCLAKWESGYNTRATNYNAGDRSTDYGIFQINSRYWCNDGKTPGAVNACHLSCSALLQDNIADAVACAKRVVRDPQGIRAWVAWRNRCQNRDVRQYVQGCGV",
+    "cds": "ATGAAAGCTTTGATTGTTTTGGGTTTGGTTTTGTTGTCTGTTACTGTTCAAGGTAAAGTTTTTGAAAGATGTGAATTGGCTAGAACTTTGAAAAGATTGGGTATGGATGGTTATAGAGGTATTTCTTTGGCTAATTGGATGTGTTTGGCTAAATGGGAATCTGGTTATAATACTAGAGCTACTAATTATAATGCTGGTGATAGATCTACTGATTATGGTATTTTTCAAATTAATTCTAGATATTGGTGTAATGATGGTAAAACTCCAGGTGCTGTTAATGCTTGTCATTTGTCTTGTTCTGCTTTGTTGCAAGATAATATTGCTGATGCTGTTGCTTGTGCTAAAAGAGTTGTTAGAGATCCACAAGGTATTAGAGCTTGGGTTGCTTGGAGAAATAGATGTCAAAATAGAGATGTTAGACAATATGTTCAAGGTTGTGGTGTT"
+  },
+  "run": {
+    "host": "s_cerevisiae",
+    "method": "naive",
+    "profile": "full",
+    "seed": 1,
+    "iterations": 0,
+    "runtime_s": 0.0005,
+    "repair_moves": 0,
+    "initial_score": -405.395296,
+    "final_score": -405.395296,
+    "constraints_satisfied": false
+  },
+  "parameters": {
+    "gc_low": 0.4,
+    "gc_high": 0.6,
+    "forbidden_enzymes": "default",
+    "max_homopolymer": 5,
+    "gc_window_nt": 90,
+    "gc_window_step_nt": 30
+  },
+  "codon_table": {
+    "host": "s_cerevisiae",
+    "species": "Saccharomyces cerevisiae",
+    "taxid": "4932",
+    "source": "Kazusa Codon Usage Database (https://www.kazusa.or.jp/codon/)",
+    "source_url": "https://www.kazusa.or.jp/codon/cgi-bin/showcodon.cgi?species=4932&aa=1&style=N",
+    "fetched_at": "2026-12-09 10:40:24 UTC",
+    "n_cds": 14411,
+    "n_codons": 6534504
+  },
+  "metrics": {
+    "cai": 1.0,
+    "gc": 0.34459459459459457,
+    "gc_window_min": 0.2777777777777778,
+    "gc_window_max": 0.4111111111111111,
+    "gc_window_violations": 12,
+    "gc_windows": [
+      {
+        "start": 1,
+        "end": 90,
+        "gc": 0.3333333333333333
+      },
+      {
+        "start": 31,
+        "end": 120,
+        "gc": 0.34444444444444444
+      },
+      {
+        "start": 61,
+        "end": 150,
+        "gc": 0.35555555555555557
+      },
+      {
+        "start": 91,
+        "end": 180,
+        "gc": 0.35555555555555557
+      },
+      {
+        "start": 121,
+        "end": 210,
+        "gc": 0.3333333333333333
+      },
+      {
+        "start": 151,
+        "end": 240,
+        "gc": 0.2777777777777778
+      },
+      {
+        "start": 181,
+        "end": 270,
+        "gc": 0.28888888888888886
+      },
+      {
+        "start": 211,
+        "end": 300,
+        "gc": 0.3111111111111111
+      },
+      {
+        "start": 241,
+        "end": 330,
+        "gc": 0.36666666666666664
+      },
+      {
+        "start": 271,
+        "end": 360,
+        "gc": 0.36666666666666664
+      },
+      {
+        "start": 301,
+        "end": 390,
+        "gc": 0.4111111111111111
+      },
+      {
+        "start": 331,
+        "end": 420,
+        "gc": 0.37777777777777777
+      },
+      {
+        "start": 355,
+        "end": 444,
+        "gc": 0.37777777777777777
+      }
+    ],
+    "restriction_sites_total": 3,
+    "restriction_sites": [
+      {
+        "enzyme": "HindIII",
+        "position": 5,
+        "strand": "+",
+        "site": "AAGCTT"
+      },
+      {
+        "enzyme": "BglII",
+        "position": 202,
+        "strand": "+",
+        "site": "AGATCT"
+      },
+      {
+        "enzyme": "XbaI",
+        "position": 235,
+        "strand": "+",
+        "site": "TCTAGA"
+      }
+    ],
+    "restriction_site_counts": {
+      "BglII": 1,
+      "HindIII": 1,
+      "XbaI": 1
+    },
+    "longest_homopolymer": 5,
+    "longest_homopolymer_base": "T",
+    "longest_homopolymer_start": 59,
+    "homopolymer_excess": 0,
+    "homopolymer_runs": []
+  },
+  "initial_metrics": {
+    "cai": 1.0,
+    "gc": 0.34459459459459457,
+    "gc_window_min": 0.2777777777777778,
+    "gc_window_max": 0.4111111111111111,
+    "gc_window_violations": 12,
+    "restriction_sites_total": 3,
+    "restriction_site_counts": {
+      "BglII": 1,
+      "HindIII": 1,
+      "XbaI": 1
+    },
+    "longest_homopolymer": 5,
+    "longest_homopolymer_base": "T",
+    "longest_homopolymer_start": 59,
+    "homopolymer_excess": 0
+  },
+  "convergence": [],
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-5.10.134-013.10.1.kangaroo.al8.x86_64-x86_64-with-glibc2.35"
+  }
+}

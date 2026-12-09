@@ -1,0 +1,1457 @@
+{
+  "run_id": "lysozyme_s_cerevisiae_full_s2",
+  "host": "s_cerevisiae",
+  "protein": "lysozyme",
+  "seed": 2,
+  "history": [
+    {
+      "iteration": 1,
+      "best_objective": 0.649649,
+      "current_cai": 0.647044,
+      "current_gc": 0.459459,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.05
+    },
+    {
+      "iteration": 51,
+      "best_objective": 0.668169,
+      "current_cai": 0.665288,
+      "current_gc": 0.466216,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.048724
+    },
+    {
+      "iteration": 101,
+      "best_objective": 0.674715,
+      "current_cai": 0.665029,
+      "current_gc": 0.468468,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.047481
+    },
+    {
+      "iteration": 151,
+      "best_objective": 0.676274,
+      "current_cai": 0.664921,
+      "current_gc": 0.477477,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.046269
+    },
+    {
+      "iteration": 201,
+      "best_objective": 0.70681,
+      "current_cai": 0.685333,
+      "current_gc": 0.468468,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.045089
+    },
+    {
+      "iteration": 251,
+      "best_objective": 0.70681,
+      "current_cai": 0.680247,
+      "current_gc": 0.470721,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.043938
+    },
+    {
+      "iteration": 301,
+      "best_objective": 0.70681,
+      "current_cai": 0.687272,
+      "current_gc": 0.468468,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.042817
+    },
+    {
+      "iteration": 351,
+      "best_objective": 0.70681,
+      "current_cai": 0.690581,
+      "current_gc": 0.466216,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.041724
+    },
+    {
+      "iteration": 401,
+      "best_objective": 0.70681,
+      "current_cai": 0.672879,
+      "current_gc": 0.468468,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.04066
+    },
+    {
+      "iteration": 451,
+      "best_objective": 0.70681,
+      "current_cai": 0.658227,
+      "current_gc": 0.477477,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.039622
+    },
+    {
+      "iteration": 501,
+      "best_objective": 0.70681,
+      "current_cai": 0.667915,
+      "current_gc": 0.47973,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.038611
+    },
+    {
+      "iteration": 551,
+      "best_objective": 0.70681,
+      "current_cai": 0.683145,
+      "current_gc": 0.459459,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.037626
+    },
+    {
+      "iteration": 601,
+      "best_objective": 0.70681,
+      "current_cai": 0.674769,
+      "current_gc": 0.470721,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.036666
+    },
+    {
+      "iteration": 651,
+      "best_objective": 0.70681,
+      "current_cai": 0.668623,
+      "current_gc": 0.475225,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.03573
+    },
+    {
+      "iteration": 701,
+      "best_objective": 0.70681,
+      "current_cai": 0.656135,
+      "current_gc": 0.484234,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.034819
+    },
+    {
+      "iteration": 751,
+      "best_objective": 0.70681,
+      "current_cai": 0.680645,
+      "current_gc": 0.468468,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.03393
+    },
+    {
+      "iteration": 801,
+      "best_objective": 0.70681,
+      "current_cai": 0.657149,
+      "current_gc": 0.477477,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.033064
+    },
+    {
+      "iteration": 851,
+      "best_objective": 0.70681,
+      "current_cai": 0.669713,
+      "current_gc": 0.481982,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.032221
+    },
+    {
+      "iteration": 901,
+      "best_objective": 0.70681,
+      "current_cai": 0.648989,
+      "current_gc": 0.47973,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.031398
+    },
+    {
+      "iteration": 951,
+      "best_objective": 0.70681,
+      "current_cai": 0.666405,
+      "current_gc": 0.468468,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.030597
+    },
+    {
+      "iteration": 1001,
+      "best_objective": 0.70681,
+      "current_cai": 0.675283,
+      "current_gc": 0.463964,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.029817
+    },
+    {
+      "iteration": 1051,
+      "best_objective": 0.70681,
+      "current_cai": 0.697672,
+      "current_gc": 0.461712,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.029056
+    },
+    {
+      "iteration": 1101,
+      "best_objective": 0.70681,
+      "current_cai": 0.66268,
+      "current_gc": 0.484234,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.028314
+    },
+    {
+      "iteration": 1151,
+      "best_objective": 0.70681,
+      "current_cai": 0.685087,
+      "current_gc": 0.47973,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.027592
+    },
+    {
+      "iteration": 1201,
+      "best_objective": 0.70681,
+      "current_cai": 0.679485,
+      "current_gc": 0.477477,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.026888
+    },
+    {
+      "iteration": 1251,
+      "best_objective": 0.70681,
+      "current_cai": 0.687577,
+      "current_gc": 0.475225,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.026202
+    },
+    {
+      "iteration": 1301,
+      "best_objective": 0.70681,
+      "current_cai": 0.664806,
+      "current_gc": 0.484234,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.025533
+    },
+    {
+      "iteration": 1351,
+      "best_objective": 0.70681,
+      "current_cai": 0.646008,
+      "current_gc": 0.493243,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.024882
+    },
+    {
+      "iteration": 1401,
+      "best_objective": 0.70681,
+      "current_cai": 0.671616,
+      "current_gc": 0.475225,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.024247
+    },
+    {
+      "iteration": 1451,
+      "best_objective": 0.70681,
+      "current_cai": 0.665103,
+      "current_gc": 0.463964,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.023628
+    },
+    {
+      "iteration": 1501,
+      "best_objective": 0.70681,
+      "current_cai": 0.664331,
+      "current_gc": 0.472973,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.023025
+    },
+    {
+      "iteration": 1551,
+      "best_objective": 0.70681,
+      "current_cai": 0.654605,
+      "current_gc": 0.481982,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.022438
+    },
+    {
+      "iteration": 1601,
+      "best_objective": 0.70681,
+      "current_cai": 0.655011,
+      "current_gc": 0.486486,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.021865
+    },
+    {
+      "iteration": 1651,
+      "best_objective": 0.70681,
+      "current_cai": 0.660928,
+      "current_gc": 0.497748,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.021307
+    },
+    {
+      "iteration": 1701,
+      "best_objective": 0.70681,
+      "current_cai": 0.649294,
+      "current_gc": 0.490991,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.020763
+    },
+    {
+      "iteration": 1751,
+      "best_objective": 0.70681,
+      "current_cai": 0.635347,
+      "current_gc": 0.502252,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.020234
+    },
+    {
+      "iteration": 1801,
+      "best_objective": 0.70681,
+      "current_cai": 0.665437,
+      "current_gc": 0.484234,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.019717
+    },
+    {
+      "iteration": 1851,
+      "best_objective": 0.70681,
+      "current_cai": 0.701523,
+      "current_gc": 0.461712,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.019214
+    },
+    {
+      "iteration": 1901,
+      "best_objective": 0.70681,
+      "current_cai": 0.680835,
+      "current_gc": 0.468468,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.018724
+    },
+    {
+      "iteration": 1951,
+      "best_objective": 0.724206,
+      "current_cai": 0.708205,
+      "current_gc": 0.459459,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.018246
+    },
+    {
+      "iteration": 2001,
+      "best_objective": 0.735076,
+      "current_cai": 0.729294,
+      "current_gc": 0.454955,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.01778
+    },
+    {
+      "iteration": 2051,
+      "best_objective": 0.745166,
+      "current_cai": 0.745166,
+      "current_gc": 0.439189,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.017327
+    },
+    {
+      "iteration": 2101,
+      "best_objective": 0.745166,
+      "current_cai": 0.725274,
+      "current_gc": 0.452703,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.016885
+    },
+    {
+      "iteration": 2151,
+      "best_objective": 0.745166,
+      "current_cai": 0.716162,
+      "current_gc": 0.452703,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.016454
+    },
+    {
+      "iteration": 2201,
+      "best_objective": 0.745166,
+      "current_cai": 0.706698,
+      "current_gc": 0.459459,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.016034
+    },
+    {
+      "iteration": 2251,
+      "best_objective": 0.745166,
+      "current_cai": 0.680512,
+      "current_gc": 0.472973,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.015625
+    },
+    {
+      "iteration": 2301,
+      "best_objective": 0.745166,
+      "current_cai": 0.664113,
+      "current_gc": 0.477477,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.015226
+    },
+    {
+      "iteration": 2351,
+      "best_objective": 0.745166,
+      "current_cai": 0.665812,
+      "current_gc": 0.472973,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.014838
+    },
+    {
+      "iteration": 2401,
+      "best_objective": 0.745166,
+      "current_cai": 0.673527,
+      "current_gc": 0.470721,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.014459
+    },
+    {
+      "iteration": 2451,
+      "best_objective": 0.745166,
+      "current_cai": 0.648989,
+      "current_gc": 0.468468,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.01409
+    },
+    {
+      "iteration": 2501,
+      "best_objective": 0.745166,
+      "current_cai": 0.668794,
+      "current_gc": 0.454955,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.013731
+    },
+    {
+      "iteration": 2551,
+      "best_objective": 0.745166,
+      "current_cai": 0.660797,
+      "current_gc": 0.466216,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.01338
+    },
+    {
+      "iteration": 2601,
+      "best_objective": 0.745166,
+      "current_cai": 0.699517,
+      "current_gc": 0.457207,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.013039
+    },
+    {
+      "iteration": 2651,
+      "best_objective": 0.745166,
+      "current_cai": 0.70842,
+      "current_gc": 0.45045,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.012706
+    },
+    {
+      "iteration": 2701,
+      "best_objective": 0.745166,
+      "current_cai": 0.732892,
+      "current_gc": 0.445946,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.012382
+    },
+    {
+      "iteration": 2751,
+      "best_objective": 0.745166,
+      "current_cai": 0.728774,
+      "current_gc": 0.452703,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.012066
+    },
+    {
+      "iteration": 2801,
+      "best_objective": 0.745166,
+      "current_cai": 0.715609,
+      "current_gc": 0.457207,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.011758
+    },
+    {
+      "iteration": 2851,
+      "best_objective": 0.745166,
+      "current_cai": 0.713084,
+      "current_gc": 0.461712,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.011458
+    },
+    {
+      "iteration": 2901,
+      "best_objective": 0.746102,
+      "current_cai": 0.74447,
+      "current_gc": 0.457207,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.011166
+    },
+    {
+      "iteration": 2951,
+      "best_objective": 0.750183,
+      "current_cai": 0.722916,
+      "current_gc": 0.459459,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.010881
+    },
+    {
+      "iteration": 3001,
+      "best_objective": 0.750183,
+      "current_cai": 0.703802,
+      "current_gc": 0.477477,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.010603
+    },
+    {
+      "iteration": 3051,
+      "best_objective": 0.750183,
+      "current_cai": 0.711404,
+      "current_gc": 0.466216,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.010332
+    },
+    {
+      "iteration": 3101,
+      "best_objective": 0.750183,
+      "current_cai": 0.713294,
+      "current_gc": 0.468468,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.010069
+    },
+    {
+      "iteration": 3151,
+      "best_objective": 0.750183,
+      "current_cai": 0.747962,
+      "current_gc": 0.452703,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.009812
+    },
+    {
+      "iteration": 3201,
+      "best_objective": 0.750183,
+      "current_cai": 0.719931,
+      "current_gc": 0.466216,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.009562
+    },
+    {
+      "iteration": 3251,
+      "best_objective": 0.750183,
+      "current_cai": 0.714308,
+      "current_gc": 0.468468,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.009318
+    },
+    {
+      "iteration": 3301,
+      "best_objective": 0.750183,
+      "current_cai": 0.715645,
+      "current_gc": 0.45045,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.00908
+    },
+    {
+      "iteration": 3351,
+      "best_objective": 0.750183,
+      "current_cai": 0.725452,
+      "current_gc": 0.457207,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.008848
+    },
+    {
+      "iteration": 3401,
+      "best_objective": 0.750183,
+      "current_cai": 0.741711,
+      "current_gc": 0.452703,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.008622
+    },
+    {
+      "iteration": 3451,
+      "best_objective": 0.755328,
+      "current_cai": 0.738673,
+      "current_gc": 0.459459,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.008402
+    },
+    {
+      "iteration": 3501,
+      "best_objective": 0.755914,
+      "current_cai": 0.732351,
+      "current_gc": 0.452703,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.008188
+    },
+    {
+      "iteration": 3551,
+      "best_objective": 0.755914,
+      "current_cai": 0.728574,
+      "current_gc": 0.457207,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.007979
+    },
+    {
+      "iteration": 3601,
+      "best_objective": 0.755914,
+      "current_cai": 0.728727,
+      "current_gc": 0.457207,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.007775
+    },
+    {
+      "iteration": 3651,
+      "best_objective": 0.755914,
+      "current_cai": 0.725195,
+      "current_gc": 0.472973,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.007577
+    },
+    {
+      "iteration": 3701,
+      "best_objective": 0.755914,
+      "current_cai": 0.728806,
+      "current_gc": 0.461712,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.007384
+    },
+    {
+      "iteration": 3751,
+      "best_objective": 0.755914,
+      "current_cai": 0.733661,
+      "current_gc": 0.468468,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.007195
+    },
+    {
+      "iteration": 3801,
+      "best_objective": 0.755914,
+      "current_cai": 0.698138,
+      "current_gc": 0.470721,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.007012
+    },
+    {
+      "iteration": 3851,
+      "best_objective": 0.755914,
+      "current_cai": 0.721356,
+      "current_gc": 0.459459,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.006833
+    },
+    {
+      "iteration": 3901,
+      "best_objective": 0.758757,
+      "current_cai": 0.754728,
+      "current_gc": 0.436937,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.006658
+    },
+    {
+      "iteration": 3951,
+      "best_objective": 0.762418,
+      "current_cai": 0.745384,
+      "current_gc": 0.439189,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.006488
+    },
+    {
+      "iteration": 4001,
+      "best_objective": 0.762418,
+      "current_cai": 0.744269,
+      "current_gc": 0.441441,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.006323
+    },
+    {
+      "iteration": 4051,
+      "best_objective": 0.762418,
+      "current_cai": 0.724449,
+      "current_gc": 0.454955,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.006162
+    },
+    {
+      "iteration": 4101,
+      "best_objective": 0.762418,
+      "current_cai": 0.730101,
+      "current_gc": 0.45045,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.006004
+    },
+    {
+      "iteration": 4151,
+      "best_objective": 0.762418,
+      "current_cai": 0.753632,
+      "current_gc": 0.436937,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.005851
+    },
+    {
+      "iteration": 4201,
+      "best_objective": 0.763235,
+      "current_cai": 0.756569,
+      "current_gc": 0.441441,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.005702
+    },
+    {
+      "iteration": 4251,
+      "best_objective": 0.774357,
+      "current_cai": 0.769524,
+      "current_gc": 0.443694,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.005556
+    },
+    {
+      "iteration": 4301,
+      "best_objective": 0.788111,
+      "current_cai": 0.783012,
+      "current_gc": 0.43018,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.005415
+    },
+    {
+      "iteration": 4351,
+      "best_objective": 0.788111,
+      "current_cai": 0.761836,
+      "current_gc": 0.441441,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.005276
+    },
+    {
+      "iteration": 4401,
+      "best_objective": 0.788111,
+      "current_cai": 0.756594,
+      "current_gc": 0.43018,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.005142
+    },
+    {
+      "iteration": 4451,
+      "best_objective": 0.788111,
+      "current_cai": 0.725217,
+      "current_gc": 0.443694,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.005011
+    },
+    {
+      "iteration": 4501,
+      "best_objective": 0.788111,
+      "current_cai": 0.740429,
+      "current_gc": 0.434685,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.004883
+    },
+    {
+      "iteration": 4551,
+      "best_objective": 0.788111,
+      "current_cai": 0.756485,
+      "current_gc": 0.432432,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.004758
+    },
+    {
+      "iteration": 4601,
+      "best_objective": 0.788111,
+      "current_cai": 0.775131,
+      "current_gc": 0.439189,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.004637
+    },
+    {
+      "iteration": 4651,
+      "best_objective": 0.788111,
+      "current_cai": 0.785185,
+      "current_gc": 0.434685,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.004518
+    },
+    {
+      "iteration": 4701,
+      "best_objective": 0.788111,
+      "current_cai": 0.782522,
+      "current_gc": 0.427928,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.004403
+    },
+    {
+      "iteration": 4751,
+      "best_objective": 0.790004,
+      "current_cai": 0.782188,
+      "current_gc": 0.421171,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.004291
+    },
+    {
+      "iteration": 4801,
+      "best_objective": 0.790004,
+      "current_cai": 0.774752,
+      "current_gc": 0.434685,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.004181
+    },
+    {
+      "iteration": 4851,
+      "best_objective": 0.790004,
+      "current_cai": 0.769039,
+      "current_gc": 0.436937,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.004075
+    },
+    {
+      "iteration": 4901,
+      "best_objective": 0.790004,
+      "current_cai": 0.768377,
+      "current_gc": 0.425676,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.003971
+    },
+    {
+      "iteration": 4951,
+      "best_objective": 0.790004,
+      "current_cai": 0.764104,
+      "current_gc": 0.434685,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.003869
+    },
+    {
+      "iteration": 5001,
+      "best_objective": 0.790004,
+      "current_cai": 0.771466,
+      "current_gc": 0.434685,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.003771
+    },
+    {
+      "iteration": 5051,
+      "best_objective": 0.811707,
+      "current_cai": 0.809301,
+      "current_gc": 0.423423,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.003674
+    },
+    {
+      "iteration": 5101,
+      "best_objective": 0.811707,
+      "current_cai": 0.782752,
+      "current_gc": 0.439189,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.003581
+    },
+    {
+      "iteration": 5151,
+      "best_objective": 0.811707,
+      "current_cai": 0.797588,
+      "current_gc": 0.436937,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.003489
+    },
+    {
+      "iteration": 5201,
+      "best_objective": 0.817068,
+      "current_cai": 0.817068,
+      "current_gc": 0.423423,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.0034
+    },
+    {
+      "iteration": 5251,
+      "best_objective": 0.82314,
+      "current_cai": 0.817675,
+      "current_gc": 0.425676,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.003313
+    },
+    {
+      "iteration": 5301,
+      "best_objective": 0.82314,
+      "current_cai": 0.80386,
+      "current_gc": 0.432432,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.003229
+    },
+    {
+      "iteration": 5351,
+      "best_objective": 0.82314,
+      "current_cai": 0.817516,
+      "current_gc": 0.427928,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.003146
+    },
+    {
+      "iteration": 5401,
+      "best_objective": 0.825169,
+      "current_cai": 0.824531,
+      "current_gc": 0.43018,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.003066
+    },
+    {
+      "iteration": 5451,
+      "best_objective": 0.839152,
+      "current_cai": 0.835384,
+      "current_gc": 0.43018,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.002988
+    },
+    {
+      "iteration": 5501,
+      "best_objective": 0.844193,
+      "current_cai": 0.834317,
+      "current_gc": 0.427928,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.002912
+    },
+    {
+      "iteration": 5551,
+      "best_objective": 0.859281,
+      "current_cai": 0.859281,
+      "current_gc": 0.414414,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.002837
+    },
+    {
+      "iteration": 5601,
+      "best_objective": 0.862549,
+      "current_cai": 0.846803,
+      "current_gc": 0.423423,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.002765
+    },
+    {
+      "iteration": 5651,
+      "best_objective": 0.862549,
+      "current_cai": 0.840696,
+      "current_gc": 0.418919,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.002694
+    },
+    {
+      "iteration": 5701,
+      "best_objective": 0.862549,
+      "current_cai": 0.851534,
+      "current_gc": 0.414414,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.002626
+    },
+    {
+      "iteration": 5751,
+      "best_objective": 0.862549,
+      "current_cai": 0.856667,
+      "current_gc": 0.416667,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.002559
+    },
+    {
+      "iteration": 5801,
+      "best_objective": 0.862549,
+      "current_cai": 0.851801,
+      "current_gc": 0.40991,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.002493
+    },
+    {
+      "iteration": 5851,
+      "best_objective": 0.862549,
+      "current_cai": 0.838361,
+      "current_gc": 0.416667,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.00243
+    },
+    {
+      "iteration": 5901,
+      "best_objective": 0.862549,
+      "current_cai": 0.844816,
+      "current_gc": 0.407658,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.002368
+    },
+    {
+      "iteration": 5951,
+      "best_objective": 0.862549,
+      "current_cai": 0.85257,
+      "current_gc": 0.405405,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.002307
+    },
+    {
+      "iteration": 6001,
+      "best_objective": 0.862549,
+      "current_cai": 0.843853,
+      "current_gc": 0.416667,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.002248
+    },
+    {
+      "iteration": 6051,
+      "best_objective": 0.862549,
+      "current_cai": 0.856269,
+      "current_gc": 0.412162,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.002191
+    },
+    {
+      "iteration": 6101,
+      "best_objective": 0.863533,
+      "current_cai": 0.859114,
+      "current_gc": 0.414414,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.002135
+    },
+    {
+      "iteration": 6151,
+      "best_objective": 0.872036,
+      "current_cai": 0.869141,
+      "current_gc": 0.412162,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.002081
+    },
+    {
+      "iteration": 6201,
+      "best_objective": 0.872036,
+      "current_cai": 0.861587,
+      "current_gc": 0.40991,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.002028
+    },
+    {
+      "iteration": 6251,
+      "best_objective": 0.872036,
+      "current_cai": 0.855976,
+      "current_gc": 0.40991,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001976
+    },
+    {
+      "iteration": 6301,
+      "best_objective": 0.872036,
+      "current_cai": 0.852067,
+      "current_gc": 0.412162,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001925
+    },
+    {
+      "iteration": 6351,
+      "best_objective": 0.872036,
+      "current_cai": 0.853171,
+      "current_gc": 0.414414,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001876
+    },
+    {
+      "iteration": 6401,
+      "best_objective": 0.872036,
+      "current_cai": 0.84462,
+      "current_gc": 0.416667,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001828
+    },
+    {
+      "iteration": 6451,
+      "best_objective": 0.872036,
+      "current_cai": 0.856579,
+      "current_gc": 0.412162,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001782
+    },
+    {
+      "iteration": 6501,
+      "best_objective": 0.872036,
+      "current_cai": 0.862319,
+      "current_gc": 0.407658,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001736
+    },
+    {
+      "iteration": 6551,
+      "best_objective": 0.872036,
+      "current_cai": 0.862092,
+      "current_gc": 0.407658,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001692
+    },
+    {
+      "iteration": 6601,
+      "best_objective": 0.872036,
+      "current_cai": 0.870336,
+      "current_gc": 0.407658,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001649
+    },
+    {
+      "iteration": 6651,
+      "best_objective": 0.872372,
+      "current_cai": 0.867628,
+      "current_gc": 0.414414,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001607
+    },
+    {
+      "iteration": 6701,
+      "best_objective": 0.877076,
+      "current_cai": 0.869285,
+      "current_gc": 0.412162,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001566
+    },
+    {
+      "iteration": 6751,
+      "best_objective": 0.877076,
+      "current_cai": 0.86769,
+      "current_gc": 0.407658,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001526
+    },
+    {
+      "iteration": 6801,
+      "best_objective": 0.877076,
+      "current_cai": 0.863945,
+      "current_gc": 0.407658,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001487
+    },
+    {
+      "iteration": 6851,
+      "best_objective": 0.877076,
+      "current_cai": 0.864419,
+      "current_gc": 0.407658,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001449
+    },
+    {
+      "iteration": 6901,
+      "best_objective": 0.877076,
+      "current_cai": 0.859082,
+      "current_gc": 0.412162,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001412
+    },
+    {
+      "iteration": 6951,
+      "best_objective": 0.877076,
+      "current_cai": 0.863444,
+      "current_gc": 0.407658,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001376
+    },
+    {
+      "iteration": 7001,
+      "best_objective": 0.877076,
+      "current_cai": 0.869332,
+      "current_gc": 0.407658,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001341
+    },
+    {
+      "iteration": 7051,
+      "best_objective": 0.877076,
+      "current_cai": 0.862815,
+      "current_gc": 0.412162,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001307
+    },
+    {
+      "iteration": 7101,
+      "best_objective": 0.877844,
+      "current_cai": 0.877844,
+      "current_gc": 0.403153,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001273
+    },
+    {
+      "iteration": 7151,
+      "best_objective": 0.883548,
+      "current_cai": 0.883548,
+      "current_gc": 0.403153,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001241
+    },
+    {
+      "iteration": 7201,
+      "best_objective": 0.884994,
+      "current_cai": 0.884994,
+      "current_gc": 0.403153,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001209
+    },
+    {
+      "iteration": 7251,
+      "best_objective": 0.884994,
+      "current_cai": 0.883676,
+      "current_gc": 0.403153,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001178
+    },
+    {
+      "iteration": 7301,
+      "best_objective": 0.885969,
+      "current_cai": 0.88209,
+      "current_gc": 0.405405,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001148
+    },
+    {
+      "iteration": 7351,
+      "best_objective": 0.885969,
+      "current_cai": 0.882152,
+      "current_gc": 0.407658,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001119
+    },
+    {
+      "iteration": 7401,
+      "best_objective": 0.885969,
+      "current_cai": 0.881003,
+      "current_gc": 0.407658,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.00109
+    },
+    {
+      "iteration": 7451,
+      "best_objective": 0.885969,
+      "current_cai": 0.881095,
+      "current_gc": 0.405405,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001063
+    },
+    {
+      "iteration": 7501,
+      "best_objective": 0.885969,
+      "current_cai": 0.884041,
+      "current_gc": 0.400901,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001035
+    },
+    {
+      "iteration": 7551,
+      "best_objective": 0.888881,
+      "current_cai": 0.888881,
+      "current_gc": 0.400901,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.001009
+    },
+    {
+      "iteration": 7601,
+      "best_objective": 0.89112,
+      "current_cai": 0.887744,
+      "current_gc": 0.403153,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.000983
+    },
+    {
+      "iteration": 7651,
+      "best_objective": 0.89112,
+      "current_cai": 0.889202,
+      "current_gc": 0.403153,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.000958
+    },
+    {
+      "iteration": 7701,
+      "best_objective": 0.89112,
+      "current_cai": 0.889202,
+      "current_gc": 0.403153,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.000934
+    },
+    {
+      "iteration": 7751,
+      "best_objective": 0.89112,
+      "current_cai": 0.8898,
+      "current_gc": 0.400901,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.00091
+    },
+    {
+      "iteration": 7801,
+      "best_objective": 0.89112,
+      "current_cai": 0.888959,
+      "current_gc": 0.400901,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.000887
+    },
+    {
+      "iteration": 7851,
+      "best_objective": 0.89112,
+      "current_cai": 0.888959,
+      "current_gc": 0.400901,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.000864
+    },
+    {
+      "iteration": 7901,
+      "best_objective": 0.89112,
+      "current_cai": 0.883449,
+      "current_gc": 0.405405,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.000842
+    },
+    {
+      "iteration": 7951,
+      "best_objective": 0.89112,
+      "current_cai": 0.885386,
+      "current_gc": 0.403153,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.000821
+    },
+    {
+      "iteration": 8000,
+      "best_objective": 0.89112,
+      "current_cai": 0.885386,
+      "current_gc": 0.403153,
+      "current_sites": 0,
+      "current_hp_excess": 0,
+      "temperature": 0.0008
+    }
+  ]
+}

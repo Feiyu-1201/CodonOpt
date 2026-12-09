@@ -1,0 +1,388 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "CodonOpt",
+    "version": "1.0.0"
+  },
+  "generated_at": "2026-12-09 10:57:32",
+  "sequence": {
+    "name": "albumin",
+    "protein_length": 585,
+    "cds_length": 1755,
+    "protein": "DAHKSEVAHRFKDLGEENFKALVLIAFAQYLQQCPFEDHVKLVNEVTEFAKTCVADESAENCDKSLHTLFGDKLCTVATLRETYGEMADCCAKQEPERNECFLQHKDDNPNLPRLVRPEVDVMCTAFHDNEETFLKKYLYEIARRHPYFYAPELLFFAKRYKAAFTECCQAADKAACLLPKLDELRDEGKASSAKQRLKCASLQKFGERAFKAWAVARLSQRFPKAEFAEVSKLVTDLTKVHTECCHGDLLECADDRADLAKYICENQDSISSKLKECCEKPLLEKSHCIAEVENDEMPADLPSLAADFVESKDVCKNYAEAKDVFLGMFLYEYARRHPDYSVVLLLRLAKTYETTLEKCCAAADPHECYAKVFDEFKPLVEEPQNLIKQNCELFEQLGEYKFQNALLVRYTKKVPQVSTPTLVEVSRNLGKVGSKCCKHPEAKRMPCAEDYLSVVLNQLCVLHEKTPVSDRVTKCCTESLVNRRPCFSALEVDETYVPKEFNAETFTFHADICTLSEKERQIKKQTALVELVKHKPKATKEQLKAVMDDFAAFVEKCCKADDKETCFAEEGKKLVAASQAALGL",
+    "cds": "GACGCCCACAAGAGCGAGGTGGCCCACAGATTCAAGGACCTGGGCGAGGAGAACTTCAAGGCCCTGGTGCTGATCGCCTTCGCCCAGTACCTGCAGCAGTGCCCCTTCGAGGACCACGTGAAGCTGGTGAACGAGGTGACCGAGTTCGCCAAGACCTGCGTGGCCGACGAGAGCGCCGAGAACTGCGACAAGAGCCTGCACACCCTGTTCGGCGACAAGCTGTGCACCGTGGCCACCCTGAGAGAGACCTACGGCGAGATGGCCGACTGCTGCGCCAAGCAGGAGCCCGAGAGAAACGAGTGCTTCCTGCAGCACAAGGACGACAACCCCAACCTGCCCAGACTGGTGAGACCCGAGGTGGACGTGATGTGCACCGCCTTCCACGACAACGAGGAGACCTTCCTGAAGAAGTACCTGTACGAGATCGCCAGAAGACACCCCTACTTCTACGCCCCCGAGCTGCTGTTCTTCGCCAAGAGATACAAGGCCGCCTTCACCGAGTGCTGCCAGGCCGCCGACAAGGCCGCCTGCCTGCTGCCCAAGCTGGACGAGCTGAGAGACGAGGGCAAGGCCAGCAGCGCCAAGCAGAGACTGAAGTGCGCCAGCCTGCAGAAGTTCGGCGAGAGAGCCTTCAAGGCCTGGGCCGTGGCCAGACTGAGCCAGAGATTCCCCAAGGCCGAGTTCGCCGAGGTGAGCAAGCTGGTGACCGACCTGACCAAGGTGCACACCGAGTGCTGCCACGGCGACCTGCTGGAGTGCGCCGACGACAGAGCCGACCTGGCCAAGTACATCTGCGAGAACCAGGACAGCATCAGCAGCAAGCTGAAGGAGTGCTGCGAGAAGCCCCTGCTGGAGAAGAGCCACTGCATCGCCGAGGTGGAGAACGACGAGATGCCCGCCGACCTGCCCAGCCTGGCCGCCGACTTCGTGGAGAGCAAGGACGTGTGCAAGAACTACGCCGAGGCCAAGGACGTGTTCCTGGGCATGTTCCTGTACGAGTACGCCAGAAGACACCCCGACTACAGCGTGGTGCTGCTGCTGAGACTGGCCAAGACCTACGAGACCACCCTGGAGAAGTGCTGCGCCGCCGCCGACCCCCACGAGTGCTACGCCAAGGTGTTCGACGAGTTCAAGCCCCTGGTGGAGGAGCCCCAGAACCTGATCAAGCAGAACTGCGAGCTGTTCGAGCAGCTGGGCGAGTACAAGTTCCAGAACGCCCTGCTGGTGAGATACACCAAGAAGGTGCCCCAGGTGAGCACCCCCACCCTGGTGGAGGTGAGCAGAAACCTGGGCAAGGTGGGCAGCAAGTGCTGCAAGCACCCCGAGGCCAAGAGAATGCCCTGCGCCGAGGACTACCTGAGCGTGGTGCTGAACCAGCTGTGCGTGCTGCACGAGAAGACCCCCGTGAGCGACAGAGTGACCAAGTGCTGCACCGAGAGCCTGGTGAACAGAAGACCCTGCTTCAGCGCCCTGGAGGTGGACGAGACCTACGTGCCCAAGGAGTTCAACGCCGAGACCTTCACCTTCCACGCCGACATCTGCACCCTGAGCGAGAAGGAGAGACAGATCAAGAAGCAGACCGCCCTGGTGGAGCTGGTGAAGCACAAGCCCAAGGCCACCAAGGAGCAGCTGAAGGCCGTGATGGACGACTTCGCCGCCTTCGTGGAGAAGTGCTGCAAGGCCGACGACAAGGAGACCTGCTTCGCCGAGGAGGGCAAGAAGCTGGTGGCCGCCAGCCAGGCCGCCCTGGGCCTG"
+  },
+  "run": {
+    "host": "h_sapiens",
+    "method": "naive",
+    "profile": "full",
+    "seed": 1,
+    "iterations": 0,
+    "runtime_s": 0.002,
+    "repair_moves": 0,
+    "initial_score": -521.42524,
+    "final_score": -521.42524,
+    "constraints_satisfied": false
+  },
+  "parameters": {
+    "gc_low": 0.4,
+    "gc_high": 0.6,
+    "forbidden_enzymes": "default",
+    "max_homopolymer": 5,
+    "gc_window_nt": 90,
+    "gc_window_step_nt": 30
+  },
+  "codon_table": {
+    "host": "h_sapiens",
+    "species": "Homo sapiens",
+    "taxid": "9606",
+    "source": "Kazusa Codon Usage Database (https://www.kazusa.or.jp/codon/)",
+    "source_url": "https://www.kazusa.or.jp/codon/cgi-bin/showcodon.cgi?species=9606&aa=1&style=N",
+    "fetched_at": "2026-12-09 10:40:24 UTC",
+    "n_cds": 93487,
+    "n_codons": 40662582
+  },
+  "metrics": {
+    "cai": 1.0,
+    "gc": 0.6296296296296297,
+    "gc_window_min": 0.5444444444444444,
+    "gc_window_max": 0.6888888888888889,
+    "gc_window_violations": 44,
+    "gc_windows": [
+      {
+        "start": 1,
+        "end": 90,
+        "gc": 0.6222222222222222
+      },
+      {
+        "start": 31,
+        "end": 120,
+        "gc": 0.6222222222222222
+      },
+      {
+        "start": 61,
+        "end": 150,
+        "gc": 0.6444444444444445
+      },
+      {
+        "start": 91,
+        "end": 180,
+        "gc": 0.6555555555555556
+      },
+      {
+        "start": 121,
+        "end": 210,
+        "gc": 0.6222222222222222
+      },
+      {
+        "start": 151,
+        "end": 240,
+        "gc": 0.6555555555555556
+      },
+      {
+        "start": 181,
+        "end": 270,
+        "gc": 0.6333333333333333
+      },
+      {
+        "start": 211,
+        "end": 300,
+        "gc": 0.6555555555555556
+      },
+      {
+        "start": 241,
+        "end": 330,
+        "gc": 0.6222222222222222
+      },
+      {
+        "start": 271,
+        "end": 360,
+        "gc": 0.6222222222222222
+      },
+      {
+        "start": 301,
+        "end": 390,
+        "gc": 0.6111111111111112
+      },
+      {
+        "start": 331,
+        "end": 420,
+        "gc": 0.5777777777777777
+      },
+      {
+        "start": 361,
+        "end": 450,
+        "gc": 0.5444444444444444
+      },
+      {
+        "start": 391,
+        "end": 480,
+        "gc": 0.5555555555555556
+      },
+      {
+        "start": 421,
+        "end": 510,
+        "gc": 0.6
+      },
+      {
+        "start": 451,
+        "end": 540,
+        "gc": 0.6888888888888889
+      },
+      {
+        "start": 481,
+        "end": 570,
+        "gc": 0.6777777777777778
+      },
+      {
+        "start": 511,
+        "end": 600,
+        "gc": 0.6777777777777778
+      },
+      {
+        "start": 541,
+        "end": 630,
+        "gc": 0.6333333333333333
+      },
+      {
+        "start": 571,
+        "end": 660,
+        "gc": 0.6555555555555556
+      },
+      {
+        "start": 601,
+        "end": 690,
+        "gc": 0.6555555555555556
+      },
+      {
+        "start": 631,
+        "end": 720,
+        "gc": 0.6333333333333333
+      },
+      {
+        "start": 661,
+        "end": 750,
+        "gc": 0.6444444444444445
+      },
+      {
+        "start": 691,
+        "end": 780,
+        "gc": 0.6666666666666666
+      },
+      {
+        "start": 721,
+        "end": 810,
+        "gc": 0.6555555555555556
+      },
+      {
+        "start": 751,
+        "end": 840,
+        "gc": 0.6111111111111112
+      },
+      {
+        "start": 781,
+        "end": 870,
+        "gc": 0.5777777777777777
+      },
+      {
+        "start": 811,
+        "end": 900,
+        "gc": 0.6222222222222222
+      },
+      {
+        "start": 841,
+        "end": 930,
+        "gc": 0.6777777777777778
+      },
+      {
+        "start": 871,
+        "end": 960,
+        "gc": 0.6666666666666666
+      },
+      {
+        "start": 901,
+        "end": 990,
+        "gc": 0.6333333333333333
+      },
+      {
+        "start": 931,
+        "end": 1020,
+        "gc": 0.5888888888888889
+      },
+      {
+        "start": 961,
+        "end": 1050,
+        "gc": 0.6111111111111112
+      },
+      {
+        "start": 991,
+        "end": 1080,
+        "gc": 0.6
+      },
+      {
+        "start": 1021,
+        "end": 1110,
+        "gc": 0.6555555555555556
+      },
+      {
+        "start": 1051,
+        "end": 1140,
+        "gc": 0.6444444444444445
+      },
+      {
+        "start": 1081,
+        "end": 1170,
+        "gc": 0.6555555555555556
+      },
+      {
+        "start": 1111,
+        "end": 1200,
+        "gc": 0.6111111111111112
+      },
+      {
+        "start": 1141,
+        "end": 1230,
+        "gc": 0.5888888888888889
+      },
+      {
+        "start": 1171,
+        "end": 1260,
+        "gc": 0.5888888888888889
+      },
+      {
+        "start": 1201,
+        "end": 1290,
+        "gc": 0.5888888888888889
+      },
+      {
+        "start": 1231,
+        "end": 1320,
+        "gc": 0.6222222222222222
+      },
+      {
+        "start": 1261,
+        "end": 1350,
+        "gc": 0.6555555555555556
+      },
+      {
+        "start": 1291,
+        "end": 1380,
+        "gc": 0.6444444444444445
+      },
+      {
+        "start": 1321,
+        "end": 1410,
+        "gc": 0.6555555555555556
+      },
+      {
+        "start": 1351,
+        "end": 1440,
+        "gc": 0.6222222222222222
+      },
+      {
+        "start": 1381,
+        "end": 1470,
+        "gc": 0.6222222222222222
+      },
+      {
+        "start": 1411,
+        "end": 1500,
+        "gc": 0.6111111111111112
+      },
+      {
+        "start": 1441,
+        "end": 1530,
+        "gc": 0.6
+      },
+      {
+        "start": 1471,
+        "end": 1560,
+        "gc": 0.6111111111111112
+      },
+      {
+        "start": 1501,
+        "end": 1590,
+        "gc": 0.5888888888888889
+      },
+      {
+        "start": 1531,
+        "end": 1620,
+        "gc": 0.6111111111111112
+      },
+      {
+        "start": 1561,
+        "end": 1650,
+        "gc": 0.6
+      },
+      {
+        "start": 1591,
+        "end": 1680,
+        "gc": 0.6111111111111112
+      },
+      {
+        "start": 1621,
+        "end": 1710,
+        "gc": 0.6222222222222222
+      },
+      {
+        "start": 1651,
+        "end": 1740,
+        "gc": 0.6555555555555556
+      },
+      {
+        "start": 1666,
+        "end": 1755,
+        "gc": 0.6888888888888889
+      }
+    ],
+    "restriction_sites_total": 3,
+    "restriction_sites": [
+      {
+        "enzyme": "PstI",
+        "position": 91,
+        "strand": "+",
+        "site": "CTGCAG"
+      },
+      {
+        "enzyme": "PstI",
+        "position": 307,
+        "strand": "+",
+        "site": "CTGCAG"
+      },
+      {
+        "enzyme": "PstI",
+        "position": 607,
+        "strand": "+",
+        "site": "CTGCAG"
+      }
+    ],
+    "restriction_site_counts": {
+      "PstI": 3
+    },
+    "longest_homopolymer": 5,
+    "longest_homopolymer_base": "C",
+    "longest_homopolymer_start": 452,
+    "homopolymer_excess": 0,
+    "homopolymer_runs": []
+  },
+  "initial_metrics": {
+    "cai": 1.0,
+    "gc": 0.6296296296296297,
+    "gc_window_min": 0.5444444444444444,
+    "gc_window_max": 0.6888888888888889,
+    "gc_window_violations": 44,
+    "restriction_sites_total": 3,
+    "restriction_site_counts": {
+      "PstI": 3
+    },
+    "longest_homopolymer": 5,
+    "longest_homopolymer_base": "C",
+    "longest_homopolymer_start": 452,
+    "homopolymer_excess": 0
+  },
+  "convergence": [],
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-5.10.134-013.10.1.kangaroo.al8.x86_64-x86_64-with-glibc2.35"
+  }
+}

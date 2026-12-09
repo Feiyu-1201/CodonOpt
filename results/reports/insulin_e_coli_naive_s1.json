@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "CodonOpt",
+    "version": "1.0.0"
+  },
+  "generated_at": "2026-12-09 10:57:32",
+  "sequence": {
+    "name": "insulin",
+    "protein_length": 110,
+    "cds_length": 330,
+    "protein": "MALWMRLLPLLALLALWGPDPAAAFVNQHLCGSHLVEALYLVCGERGFFYTPKTRREAEDLQVGQVELGGGPGAGSLQPLALEGSLQKRGIVEQCCTSICSLYQLENYCN",
+    "cds": "ATGGCACTGTGGATGCGTCTGCTGCCGCTGCTGGCACTGCTGGCACTGTGGGGTCCGGATCCGGCAGCAGCATTTGTTAATCAGCATCTGTGTGGTAGCCATCTGGTTGAAGCACTGTATCTGGTTTGTGGTGAACGTGGTTTTTTTTATACCCCGAAAACCCGTCGTGAAGCAGAAGATCTGCAGGTTGGTCAGGTTGAACTGGGTGGTGGTCCGGGTGCAGGTAGCCTGCAGCCGCTGGCACTGGAAGGTAGCCTGCAGAAACGTGGTATTGTTGAACAGTGTTGTACCAGCATTTGTAGCCTGTATCAGCTGGAAAATTATTGTAAT"
+  },
+  "run": {
+    "host": "e_coli",
+    "method": "naive",
+    "profile": "full",
+    "seed": 1,
+    "iterations": 0,
+    "runtime_s": 0.0004,
+    "repair_moves": 0,
+    "initial_score": -28.08642,
+    "final_score": -28.08642,
+    "constraints_satisfied": false
+  },
+  "parameters": {
+    "gc_low": 0.4,
+    "gc_high": 0.6,
+    "forbidden_enzymes": "default",
+    "max_homopolymer": 5,
+    "gc_window_nt": 90,
+    "gc_window_step_nt": 30
+  },
+  "codon_table": {
+    "host": "e_coli",
+    "species": "Escherichia coli",
+    "taxid": "37762",
+    "source": "Kazusa Codon Usage Database (https://www.kazusa.or.jp/codon/)",
+    "source_url": "https://www.kazusa.or.jp/codon/cgi-bin/showcodon.cgi?species=37762&aa=1&style=N",
+    "fetched_at": "2026-12-09 10:40:24 UTC",
+    "n_cds": 8087,
+    "n_codons": 2330943
+  },
+  "metrics": {
+    "cai": 1.0,
+    "gc": 0.5212121212121212,
+    "gc_window_min": 0.4222222222222222,
+    "gc_window_max": 0.6222222222222222,
+    "gc_window_violations": 2,
+    "gc_windows": [
+      {
+        "start": 1,
+        "end": 90,
+        "gc": 0.6
+      },
+      {
+        "start": 31,
+        "end": 120,
+        "gc": 0.5444444444444444
+      },
+      {
+        "start": 61,
+        "end": 150,
+        "gc": 0.4444444444444444
+      },
+      {
+        "start": 91,
+        "end": 180,
+        "gc": 0.45555555555555555
+      },
+      {
+        "start": 121,
+        "end": 210,
+        "gc": 0.4888888888888889
+      },
+      {
+        "start": 151,
+        "end": 240,
+        "gc": 0.6111111111111112
+      },
+      {
+        "start": 181,
+        "end": 270,
+        "gc": 0.6222222222222222
+      },
+      {
+        "start": 211,
+        "end": 300,
+        "gc": 0.5555555555555556
+      },
+      {
+        "start": 241,
+        "end": 330,
+        "gc": 0.4222222222222222
+      }
+    ],
+    "restriction_sites_total": 5,
+    "restriction_sites": [
+      {
+        "enzyme": "BamHI",
+        "position": 57,
+        "strand": "+",
+        "site": "GGATCC"
+      },
+      {
+        "enzyme": "BglII",
+        "position": 177,
+        "strand": "+",
+        "site": "AGATCT"
+      },
+      {
+        "enzyme": "PstI",
+        "position": 181,
+        "strand": "+",
+        "site": "CTGCAG"
+      },
+      {
+        "enzyme": "PstI",
+        "position": 229,
+        "strand": "+",
+        "site": "CTGCAG"
+      },
+      {
+        "enzyme": "PstI",
+        "position": 256,
+        "strand": "+",
+        "site": "CTGCAG"
+      }
+    ],
+    "restriction_site_counts": {
+      "BamHI": 1,
+      "BglII": 1,
+      "PstI": 3
+    },
+    "longest_homopolymer": 8,
+    "longest_homopolymer_base": "T",
+    "longest_homopolymer_start": 141,
+    "homopolymer_excess": 3,
+    "homopolymer_runs": [
+      {
+        "base": "T",
+        "start": 141,
+        "length": 8
+      }
+    ]
+  },
+  "initial_metrics": {
+    "cai": 1.0,
+    "gc": 0.5212121212121212,
+    "gc_window_min": 0.4222222222222222,
+    "gc_window_max": 0.6222222222222222,
+    "gc_window_violations": 2,
+    "restriction_sites_total": 5,
+    "restriction_site_counts": {
+      "BamHI": 1,
+      "BglII": 1,
+      "PstI": 3
+    },
+    "longest_homopolymer": 8,
+    "longest_homopolymer_base": "T",
+    "longest_homopolymer_start": 141,
+    "homopolymer_excess": 3
+  },
+  "convergence": [],
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-5.10.134-013.10.1.kangaroo.al8.x86_64-x86_64-with-glibc2.35"
+  }
+}

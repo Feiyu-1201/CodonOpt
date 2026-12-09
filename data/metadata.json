@@ -1,0 +1,77 @@
+{
+  "source": "Kazusa Codon Usage Database",
+  "url": "https://www.kazusa.or.jp/codon/",
+  "citation": "Nakamura Y, Gojobori T, Ikemura T. Nucleic Acids Res. 2000;28(1):292.",
+  "genbank_release": "Release 160.0 (15 June 2007)",
+  "fetched_at": "2026-12-09 10:40:24 UTC",
+  "hosts": {
+    "e_coli": {
+      "species_name": "Escherichia coli",
+      "taxid": "37762",
+      "kazusa_species_id": "37762",
+      "n_cds": 8087,
+      "n_codons": 2330943,
+      "csv": "codonopt/data/codon_tables/e_coli.csv",
+      "csv_sha256": "a34222f1eb2e300a77ee124f49180e5a652fad185187ccdc40e3404adcc875d6",
+      "url": "https://www.kazusa.or.jp/codon/cgi-bin/showcodon.cgi?species=37762&aa=1&style=N"
+    },
+    "s_cerevisiae": {
+      "species_name": "Saccharomyces cerevisiae",
+      "taxid": "4932",
+      "kazusa_species_id": "4932",
+      "n_cds": 14411,
+      "n_codons": 6534504,
+      "csv": "codonopt/data/codon_tables/s_cerevisiae.csv",
+      "csv_sha256": "f5f2ae74bcc7e8ce79d2b00e90936aad86fe90987934b92d2fa38fa9eb6f99ec",
+      "url": "https://www.kazusa.or.jp/codon/cgi-bin/showcodon.cgi?species=4932&aa=1&style=N"
+    },
+    "h_sapiens": {
+      "species_name": "Homo sapiens",
+      "taxid": "9606",
+      "kazusa_species_id": "9606",
+      "n_cds": 93487,
+      "n_codons": 40662582,
+      "csv": "codonopt/data/codon_tables/h_sapiens.csv",
+      "csv_sha256": "0a2f6d8796a5a3d5b2f0f3e3fe7720febb9c5d1153fedbde4163c4fd73bce2f1",
+      "url": "https://www.kazusa.or.jp/codon/cgi-bin/showcodon.cgi?species=9606&aa=1&style=N"
+    }
+  },
+  "proteins": {
+    "gfp": {
+      "accession": "P42212",
+      "name": "Green fluorescent protein (GFP)",
+      "organism": "Aequorea victoria",
+      "note": "full-length 238 aa",
+      "length": 238,
+      "fasta": "examples/gfp.fasta",
+      "seq_sha256": "44f2688342a00e4b01e82be5e655b26499f981515d5da9a6076315627355b403"
+    },
+    "insulin": {
+      "accession": "P01308",
+      "name": "Insulin precursor",
+      "organism": "Homo sapiens",
+      "note": "preproinsulin, 110 aa",
+      "length": 110,
+      "fasta": "examples/insulin.fasta",
+      "seq_sha256": "99603f8fb1e9872e2d24ee1e9f85108c2bddea6b148a0f1099e16ba2715c8263"
+    },
+    "lysozyme": {
+      "accession": "P61626",
+      "name": "Lysozyme C",
+      "organism": "Homo sapiens",
+      "note": "full-length 148 aa",
+      "length": 148,
+      "fasta": "examples/lysozyme.fasta",
+      "seq_sha256": "7d0e4fd9fdc4406e6179855d1e2bf7e9aa182416262a70dafca656fcada3f2f7"
+    },
+    "albumin": {
+      "accession": "P02768",
+      "name": "Serum albumin (mature peptide)",
+      "organism": "Homo sapiens",
+      "note": "mature peptide, residues 25-609, 585 aa",
+      "length": 585,
+      "fasta": "examples/albumin.fasta",
+      "seq_sha256": "a35bb68136a5125af3a3f3c491520a248e39ed972d4c377c5b823a5f41dab387"
+    }
+  }
+}

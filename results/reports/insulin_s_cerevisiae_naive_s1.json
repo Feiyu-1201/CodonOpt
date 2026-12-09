@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "CodonOpt",
+    "version": "1.0.0"
+  },
+  "generated_at": "2026-12-09 10:57:32",
+  "sequence": {
+    "name": "insulin",
+    "protein_length": 110,
+    "cds_length": 330,
+    "protein": "MALWMRLLPLLALLALWGPDPAAAFVNQHLCGSHLVEALYLVCGERGFFYTPKTRREAEDLQVGQVELGGGPGAGSLQPLALEGSLQKRGIVEQCCTSICSLYQLENYCN",
+    "cds": "ATGGCTTTGTGGATGAGATTGTTGCCATTGTTGGCTTTGTTGGCTTTGTGGGGTCCAGATCCAGCTGCTGCTTTTGTTAATCAACATTTGTGTGGTTCTCATTTGGTTGAAGCTTTGTATTTGGTTTGTGGTGAAAGAGGTTTTTTTTATACTCCAAAAACTAGAAGAGAAGCTGAAGATTTGCAAGTTGGTCAAGTTGAATTGGGTGGTGGTCCAGGTGCTGGTTCTTTGCAACCATTGGCTTTGGAAGGTTCTTTGCAAAAAAGAGGTATTGTTGAACAATGTTGTACTTCTATTTGTTCTTTGTATCAATTGGAAAATTATTGTAAT"
+  },
+  "run": {
+    "host": "s_cerevisiae",
+    "method": "naive",
+    "profile": "full",
+    "seed": 1,
+    "iterations": 0,
+    "runtime_s": 0.0004,
+    "repair_moves": 0,
+    "initial_score": -116.815733,
+    "final_score": -116.815733,
+    "constraints_satisfied": false
+  },
+  "parameters": {
+    "gc_low": 0.4,
+    "gc_high": 0.6,
+    "forbidden_enzymes": "default",
+    "max_homopolymer": 5,
+    "gc_window_nt": 90,
+    "gc_window_step_nt": 30
+  },
+  "codon_table": {
+    "host": "s_cerevisiae",
+    "species": "Saccharomyces cerevisiae",
+    "taxid": "4932",
+    "source": "Kazusa Codon Usage Database (https://www.kazusa.or.jp/codon/)",
+    "source_url": "https://www.kazusa.or.jp/codon/cgi-bin/showcodon.cgi?species=4932&aa=1&style=N",
+    "fetched_at": "2026-12-09 10:40:24 UTC",
+    "n_cds": 14411,
+    "n_codons": 6534504
+  },
+  "metrics": {
+    "cai": 1.0,
+    "gc": 0.38181818181818183,
+    "gc_window_min": 0.28888888888888886,
+    "gc_window_max": 0.45555555555555555,
+    "gc_window_violations": 4,
+    "gc_windows": [
+      {
+        "start": 1,
+        "end": 90,
+        "gc": 0.4444444444444444
+      },
+      {
+        "start": 31,
+        "end": 120,
+        "gc": 0.4222222222222222
+      },
+      {
+        "start": 61,
+        "end": 150,
+        "gc": 0.35555555555555557
+      },
+      {
+        "start": 91,
+        "end": 180,
+        "gc": 0.34444444444444444
+      },
+      {
+        "start": 121,
+        "end": 210,
+        "gc": 0.36666666666666664
+      },
+      {
+        "start": 151,
+        "end": 240,
+        "gc": 0.4444444444444444
+      },
+      {
+        "start": 181,
+        "end": 270,
+        "gc": 0.45555555555555555
+      },
+      {
+        "start": 211,
+        "end": 300,
+        "gc": 0.4
+      },
+      {
+        "start": 241,
+        "end": 330,
+        "gc": 0.28888888888888886
+      }
+    ],
+    "restriction_sites_total": 1,
+    "restriction_sites": [
+      {
+        "enzyme": "HindIII",
+        "position": 110,
+        "strand": "+",
+        "site": "AAGCTT"
+      }
+    ],
+    "restriction_site_counts": {
+      "HindIII": 1
+    },
+    "longest_homopolymer": 8,
+    "longest_homopolymer_base": "T",
+    "longest_homopolymer_start": 141,
+    "homopolymer_excess": 4,
+    "homopolymer_runs": [
+      {
+        "base": "T",
+        "start": 141,
+        "length": 8
+      },
+      {
+        "base": "A",
+        "start": 260,
+        "length": 6
+      }
+    ]
+  },
+  "initial_metrics": {
+    "cai": 1.0,
+    "gc": 0.38181818181818183,
+    "gc_window_min": 0.28888888888888886,
+    "gc_window_max": 0.45555555555555555,
+    "gc_window_violations": 4,
+    "restriction_sites_total": 1,
+    "restriction_site_counts": {
+      "HindIII": 1
+    },
+    "longest_homopolymer": 8,
+    "longest_homopolymer_base": "T",
+    "longest_homopolymer_start": 141,
+    "homopolymer_excess": 4
+  },
+  "convergence": [],
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-5.10.134-013.10.1.kangaroo.al8.x86_64-x86_64-with-glibc2.35"
+  }
+}

@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codonopt"
+version = "1.0.0"
+description = "CodonOpt: multi-objective codon optimization for synthetic biology"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Qiu Yuxiang" }]
+keywords = ["codon optimization", "synthetic biology", "CAI", "restriction enzyme", "bioinformatics"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = []
+
+[project.optional-dependencies]
+web = ["streamlit>=1.30", "pandas>=2.0", "matplotlib>=3.7"]
+dev = ["pytest>=8.0", "playwright>=1.40"]
+full = ["streamlit>=1.30", "pandas>=2.0", "matplotlib>=3.7", "pytest>=8.0"]
+
+[project.scripts]
+codonopt = "codonopt.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Feiyu-1201/CodonOpt"
+Source = "https://github.com/Feiyu-1201/CodonOpt"
+
+[tool.setuptools.packages.find]
+include = ["codonopt*"]
+
+[tool.setuptools.package-data]
+codonopt = ["data/codon_tables/*.csv", "data/examples/*.fasta"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,495 @@
+==============================================================================
+CodonOpt 密码子优化工具 — 可复现实验日志 (run_log.txt)
+生成时间: 2026-12-09 11:00:24 UTC
+项目路径: /data/shared/codonopt
+说明: 以下命令均在项目根目录执行，输出为真实运行结果；
+      数据表来自 Kazusa Codon Usage Database，示例蛋白来自 UniProt。
+==============================================================================
+
+==============================================================================
+[0] 运行环境
+==============================================================================
+$ uname -a
+Linux aliyun.local 5.10.134-013.10.1.kangaroo.al8.x86_64 #1 SMP Wed Apr 29 02:11:19 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+$ python --version
+Python 3.12.16
+
+$ python -c "import sys; print(sys.executable)"
+/usr/bin/python
+
+$ pip show codonopt
+Name: codonopt
+Version: 1.0.0
+Summary: CodonOpt: multi-objective codon optimization for synthetic biology
+Home-page: https://github.com/Feiyu-1201/CodonOpt
+Author: Qiu Yuxiang
+Author-email: 
+License: MIT
+Location: /usr/local/lib/python3.12/dist-packages
+
+$ nproc
+4
+
+$ lscpu | grep -E "Model name|CPU\(s\)|MHz"
+CPU(s):                             4
+Model name:                         AMD EPYC
+
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       228Mi       6.0Gi       8.0Mi       1.6Gi       7.4Gi
+Swap:             0B          0B          0B
+$ python -c "import codonopt; print(codonopt.__file__)"
+/data/shared/codonopt/codonopt/__init__.py
+$ codonopt version
+CodonOpt 1.0.0
+
+==============================================================================
+[1] 数据获取与校验（Kazusa / UniProt）
+==============================================================================
+$ cat logs/fetch_data.log
+fetching e_coli (taxid 37762) ...
+  Escherichia coli: 8087 CDS, 2330943 codons -> /data/shared/codonopt/codonopt/data/codon_tables/e_coli.csv
+fetching s_cerevisiae (taxid 4932) ...
+  Saccharomyces cerevisiae: 14411 CDS, 6534504 codons -> /data/shared/codonopt/codonopt/data/codon_tables/s_cerevisiae.csv
+fetching h_sapiens (taxid 9606) ...
+  Homo sapiens: 93487 CDS, 40662582 codons -> /data/shared/codonopt/codonopt/data/codon_tables/h_sapiens.csv
+fetching UniProt P42212 (gfp) ...
+  Green fluorescent protein (GFP): 238 aa -> /data/shared/codonopt/examples/gfp.fasta
+fetching UniProt P01308 (insulin) ...
+  Insulin precursor: 110 aa -> /data/shared/codonopt/examples/insulin.fasta
+fetching UniProt P61626 (lysozyme) ...
+  Lysozyme C: 148 aa -> /data/shared/codonopt/examples/lysozyme.fasta
+fetching UniProt P02768 (albumin) ...
+  Serum albumin (mature peptide): 585 aa -> /data/shared/codonopt/examples/albumin.fasta
+metadata written to data/metadata.json
+
+$ sha256sum codonopt/data/codon_tables/*.csv examples/*.fasta data/metadata.json
+a34222f1eb2e300a77ee124f49180e5a652fad185187ccdc40e3404adcc875d6  codonopt/data/codon_tables/e_coli.csv
+0a2f6d8796a5a3d5b2f0f3e3fe7720febb9c5d1153fedbde4163c4fd73bce2f1  codonopt/data/codon_tables/h_sapiens.csv
+f5f2ae74bcc7e8ce79d2b00e90936aad86fe90987934b92d2fa38fa9eb6f99ec  codonopt/data/codon_tables/s_cerevisiae.csv
+9958e1a6da3958bfe4008034c8a3eb6b66c3a23113036792a09d827227e23416  examples/albumin.fasta
+d27a523926d9c4fccb818ee7eb7189881481560e1742905143a1b5d7c7e637bb  examples/gfp.fasta
+aa468ef06d8d1ff56850d53abecfb4411ff2785fc0ed7e4951efb8df9945ca40  examples/insulin.fasta
+5d1d36b88e6fc2067602fe06d0b8b8109128e0ca361d7bb36e320955a2499c27  examples/lysozyme.fasta
+0e2d68529990f1635906442c78ef89ff8550fb2bad73e289f90c4c5b50745165  data/metadata.json
+
+$ python - <<PY (table and example summary)
+e_coli        Escherichia coli             taxid=37762  CDS=  8087 codons=  2330943 codons64=64
+s_cerevisiae  Saccharomyces cerevisiae     taxid=4932   CDS= 14411 codons=  6534504 codons64=64
+h_sapiens     Homo sapiens                 taxid=9606   CDS= 93487 codons= 40662582 codons64=64
+gfp        238 aa  P42212 Green fluorescent protein (GFP) | Aequorea victoria |
+insulin    110 aa  P01308 Insulin precursor | Homo sapiens | 110 aa
+lysozyme   148 aa  P61626 Lysozyme C | Homo sapiens | 148 aa
+albumin    585 aa  P02768 Serum albumin (mature peptide) | Homo sapiens | 585 a
+PY
+
+==============================================================================
+[2] 单元测试（pytest，64 项）
+==============================================================================
+$ python -m pytest -v --durations=10
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /data/shared/codonopt
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, platformdirs-4.14.5
+collected 64 items
+
+tests/test_cli.py .....                                                  [  7%]
+tests/test_codon_tables.py .......                                       [ 18%]
+tests/test_metrics.py .............                                      [ 39%]
+tests/test_optimizer.py .......................                          [ 75%]
+tests/test_report.py .....                                               [ 82%]
+tests/test_seqio.py ...........                                          [100%]
+
+============================= slowest 10 durations =============================
+0.24s call     tests/test_optimizer.py::test_constraints_satisfied[s_cerevisiae]
+0.24s call     tests/test_optimizer.py::test_constraints_satisfied[h_sapiens]
+0.23s call     tests/test_optimizer.py::test_constraints_satisfied[e_coli]
+0.23s call     tests/test_cli.py::test_cli_batch_directory
+0.19s call     tests/test_cli.py::test_version_and_lists
+0.14s call     tests/test_cli.py::test_cli_multi_record_and_all_hosts
+0.14s call     tests/test_cli.py::test_cli_optimize
+0.12s call     tests/test_optimizer.py::test_report_metrics_are_consistent_with_sequence
+0.08s call     tests/test_optimizer.py::test_seed_reproducibility
+0.08s call     tests/test_optimizer.py::test_different_seed_changes_sequence
+============================== 64 passed in 2.49s ==============================
+
+==============================================================================
+[3] 主实验：3 宿主 × 4 蛋白 × 2 方法 × 3 随机种子 = 72 次运行
+==============================================================================
+$ python scripts/run_experiments.py
+loaded gfp: 238 aa, sha256=44f2688342a00e4b...
+loaded insulin: 110 aa, sha256=99603f8fb1e9872e...
+loaded lysozyme: 148 aa, sha256=7d0e4fd9fdc4406e...
+loaded albumin: 585 aa, sha256=a35bb68136a5125a...
+[01/72] gfp_e_coli_full_s1           CAI=0.9029 GC=0.4524 RE= 0 HP= 5 win= 0 PASS   0.77s
+[02/72] gfp_e_coli_full_s2           CAI=0.8900 GC=0.4510 RE= 0 HP= 5 win= 0 PASS   0.81s
+[03/72] gfp_e_coli_full_s3           CAI=0.9011 GC=0.4398 RE= 0 HP= 5 win= 0 PASS   0.80s
+[04/72] insulin_e_coli_full_s1       CAI=0.9593 GC=0.5152 RE= 0 HP= 5 win= 0 PASS   0.56s
+[05/72] insulin_e_coli_full_s2       CAI=0.9553 GC=0.5242 RE= 0 HP= 4 win= 0 PASS   0.52s
+[06/72] insulin_e_coli_full_s3       CAI=0.9513 GC=0.5242 RE= 0 HP= 5 win= 0 PASS   0.52s
+[07/72] lysozyme_e_coli_full_s1      CAI=0.9660 GC=0.5000 RE= 0 HP= 5 win= 0 PASS   0.72s
+[08/72] lysozyme_e_coli_full_s2      CAI=0.9763 GC=0.4842 RE= 0 HP= 5 win= 0 PASS   0.62s
+[09/72] lysozyme_e_coli_full_s3      CAI=0.9731 GC=0.4797 RE= 0 HP= 5 win= 0 PASS   0.59s
+[10/72] albumin_e_coli_full_s1       CAI=0.8369 GC=0.4752 RE= 0 HP= 5 win= 0 PASS   0.75s
+[11/72] albumin_e_coli_full_s2       CAI=0.8258 GC=0.4701 RE= 0 HP= 5 win= 0 PASS   0.72s
+[12/72] albumin_e_coli_full_s3       CAI=0.8394 GC=0.4678 RE= 0 HP= 5 win= 0 PASS   0.76s
+[13/72] gfp_s_cerevisiae_full_s1     CAI=0.7972 GC=0.4174 RE= 0 HP= 4 win= 0 PASS   0.56s
+[14/72] gfp_s_cerevisiae_full_s2     CAI=0.8137 GC=0.4104 RE= 0 HP= 5 win= 0 PASS   0.65s
+[15/72] gfp_s_cerevisiae_full_s3     CAI=0.8061 GC=0.4104 RE= 0 HP= 5 win= 0 PASS   0.72s
+[16/72] insulin_s_cerevisiae_full_s1 CAI=0.9286 GC=0.4212 RE= 0 HP= 4 win= 0 PASS   0.59s
+[17/72] insulin_s_cerevisiae_full_s2 CAI=0.9221 GC=0.4212 RE= 0 HP= 5 win= 0 PASS   0.62s
+[18/72] insulin_s_cerevisiae_full_s3 CAI=0.9289 GC=0.4152 RE= 0 HP= 5 win= 0 PASS   0.52s
+[19/72] lysozyme_s_cerevisiae_full_s1 CAI=0.8964 GC=0.4054 RE= 0 HP= 5 win= 0 PASS   0.53s
+[20/72] lysozyme_s_cerevisiae_full_s2 CAI=0.8911 GC=0.4009 RE= 0 HP= 4 win= 0 PASS   0.54s
+[21/72] lysozyme_s_cerevisiae_full_s3 CAI=0.8983 GC=0.4054 RE= 0 HP= 4 win= 0 PASS   0.57s
+[22/72] albumin_s_cerevisiae_full_s1 CAI=0.7613 GC=0.4296 RE= 0 HP= 5 win= 0 PASS   0.78s
+[23/72] albumin_s_cerevisiae_full_s2 CAI=0.7682 GC=0.4308 RE= 0 HP= 5 win= 0 PASS   0.83s
+[24/72] albumin_s_cerevisiae_full_s3 CAI=0.7623 GC=0.4251 RE= 0 HP= 5 win= 0 PASS   0.83s
+[25/72] gfp_h_sapiens_full_s1        CAI=0.9381 GC=0.5406 RE= 0 HP= 4 win= 0 PASS   0.72s
+[26/72] gfp_h_sapiens_full_s2        CAI=0.9462 GC=0.5406 RE= 0 HP= 5 win= 0 PASS   0.76s
+[27/72] gfp_h_sapiens_full_s3        CAI=0.9371 GC=0.5518 RE= 0 HP= 5 win= 0 PASS   0.78s
+[28/72] insulin_h_sapiens_full_s1    CAI=0.8787 GC=0.5848 RE= 0 HP= 5 win= 0 PASS   0.57s
+[29/72] insulin_h_sapiens_full_s2    CAI=0.8783 GC=0.5788 RE= 0 HP= 4 win= 0 PASS   0.56s
+[30/72] insulin_h_sapiens_full_s3    CAI=0.8881 GC=0.5848 RE= 0 HP= 4 win= 0 PASS   0.64s
+[31/72] lysozyme_h_sapiens_full_s1   CAI=0.9510 GC=0.5878 RE= 0 HP= 4 win= 0 PASS   0.56s
+[32/72] lysozyme_h_sapiens_full_s2   CAI=0.9591 GC=0.5923 RE= 0 HP= 5 win= 0 PASS   0.57s
+[33/72] lysozyme_h_sapiens_full_s3   CAI=0.9531 GC=0.5856 RE= 0 HP= 4 win= 0 PASS   0.66s
+[34/72] albumin_h_sapiens_full_s1    CAI=0.8320 GC=0.5259 RE= 0 HP= 5 win= 0 PASS   0.88s
+[35/72] albumin_h_sapiens_full_s2    CAI=0.8427 GC=0.5225 RE= 0 HP= 5 win= 0 PASS   0.76s
+[36/72] albumin_h_sapiens_full_s3    CAI=0.8400 GC=0.5299 RE= 0 HP= 5 win= 0 PASS   0.85s
+[37/72] gfp_e_coli_naive_s1          CAI=1.0000 GC=0.3908 RE= 2 HP= 8 win=11 FAIL   0.00s
+[38/72] gfp_e_coli_naive_s2          CAI=1.0000 GC=0.3908 RE= 2 HP= 8 win=11 FAIL   0.00s
+[39/72] gfp_e_coli_naive_s3          CAI=1.0000 GC=0.3908 RE= 2 HP= 8 win=11 FAIL   0.00s
+[40/72] insulin_e_coli_naive_s1      CAI=1.0000 GC=0.5212 RE= 5 HP= 8 win= 2 FAIL   0.00s
+[41/72] insulin_e_coli_naive_s2      CAI=1.0000 GC=0.5212 RE= 5 HP= 8 win= 2 FAIL   0.00s
+[42/72] insulin_e_coli_naive_s3      CAI=1.0000 GC=0.5212 RE= 5 HP= 8 win= 2 FAIL   0.00s
+[43/72] lysozyme_e_coli_naive_s1     CAI=1.0000 GC=0.4550 RE= 2 HP= 5 win= 2 FAIL   0.00s
+[44/72] lysozyme_e_coli_naive_s2     CAI=1.0000 GC=0.4550 RE= 2 HP= 5 win= 2 FAIL   0.00s
+[45/72] lysozyme_e_coli_naive_s3     CAI=1.0000 GC=0.4550 RE= 2 HP= 5 win= 2 FAIL   0.00s
+[46/72] albumin_e_coli_naive_s1      CAI=1.0000 GC=0.4171 RE= 6 HP= 6 win=19 FAIL   0.00s
+[47/72] albumin_e_coli_naive_s2      CAI=1.0000 GC=0.4171 RE= 6 HP= 6 win=19 FAIL   0.00s
+[48/72] albumin_e_coli_naive_s3      CAI=1.0000 GC=0.4171 RE= 6 HP= 6 win=19 FAIL   0.00s
+[49/72] gfp_s_cerevisiae_naive_s1    CAI=1.0000 GC=0.2941 RE= 3 HP= 8 win=22 FAIL   0.00s
+[50/72] gfp_s_cerevisiae_naive_s2    CAI=1.0000 GC=0.2941 RE= 3 HP= 8 win=22 FAIL   0.00s
+[51/72] gfp_s_cerevisiae_naive_s3    CAI=1.0000 GC=0.2941 RE= 3 HP= 8 win=22 FAIL   0.00s
+[52/72] insulin_s_cerevisiae_naive_s1 CAI=1.0000 GC=0.3818 RE= 1 HP= 8 win= 4 FAIL   0.00s
+[53/72] insulin_s_cerevisiae_naive_s2 CAI=1.0000 GC=0.3818 RE= 1 HP= 8 win= 4 FAIL   0.00s
+[54/72] insulin_s_cerevisiae_naive_s3 CAI=1.0000 GC=0.3818 RE= 1 HP= 8 win= 4 FAIL   0.00s
+[55/72] lysozyme_s_cerevisiae_naive_s1 CAI=1.0000 GC=0.3446 RE= 3 HP= 5 win=12 FAIL   0.00s
+[56/72] lysozyme_s_cerevisiae_naive_s2 CAI=1.0000 GC=0.3446 RE= 3 HP= 5 win=12 FAIL   0.00s
+[57/72] lysozyme_s_cerevisiae_naive_s3 CAI=1.0000 GC=0.3446 RE= 3 HP= 5 win=12 FAIL   0.00s
+[58/72] albumin_s_cerevisiae_naive_s1 CAI=1.0000 GC=0.3140 RE= 4 HP= 7 win=57 FAIL   0.00s
+[59/72] albumin_s_cerevisiae_naive_s2 CAI=1.0000 GC=0.3140 RE= 4 HP= 7 win=57 FAIL   0.00s
+[60/72] albumin_s_cerevisiae_naive_s3 CAI=1.0000 GC=0.3140 RE= 4 HP= 7 win=57 FAIL   0.00s
+[61/72] gfp_h_sapiens_naive_s1       CAI=1.0000 GC=0.6092 RE= 0 HP= 5 win=11 FAIL   0.00s
+[62/72] gfp_h_sapiens_naive_s2       CAI=1.0000 GC=0.6092 RE= 0 HP= 5 win=11 FAIL   0.00s
+[63/72] gfp_h_sapiens_naive_s3       CAI=1.0000 GC=0.6092 RE= 0 HP= 5 win=11 FAIL   0.00s
+[64/72] insulin_h_sapiens_naive_s1   CAI=1.0000 GC=0.6879 RE= 4 HP= 5 win= 9 FAIL   0.00s
+[65/72] insulin_h_sapiens_naive_s2   CAI=1.0000 GC=0.6879 RE= 4 HP= 5 win= 9 FAIL   0.00s
+[66/72] insulin_h_sapiens_naive_s3   CAI=1.0000 GC=0.6879 RE= 4 HP= 5 win= 9 FAIL   0.00s
+[67/72] lysozyme_h_sapiens_naive_s1  CAI=1.0000 GC=0.6284 RE= 2 HP= 5 win=11 FAIL   0.00s
+[68/72] lysozyme_h_sapiens_naive_s2  CAI=1.0000 GC=0.6284 RE= 2 HP= 5 win=11 FAIL   0.00s
+[69/72] lysozyme_h_sapiens_naive_s3  CAI=1.0000 GC=0.6284 RE= 2 HP= 5 win=11 FAIL   0.00s
+[70/72] albumin_h_sapiens_naive_s1   CAI=1.0000 GC=0.6296 RE= 3 HP= 5 win=44 FAIL   0.00s
+[71/72] albumin_h_sapiens_naive_s2   CAI=1.0000 GC=0.6296 RE= 3 HP= 5 win=44 FAIL   0.00s
+[72/72] albumin_h_sapiens_naive_s3   CAI=1.0000 GC=0.6296 RE= 3 HP= 5 win=44 FAIL   0.00s
+
+Aggregate by method
+method    runs  CAI mean  CAI sd     GC%  GC ok%  RE mean   RE0%  HP ok%   time s  pass%
+full        36    0.8888  0.0634   48.62   100.0     0.00  100.0   100.0    0.672  100.0
+naive       36    1.0000  0.0000   47.28    25.0     2.92    8.3    50.0    0.001    0.0
+Aggregate by host and method
+  full|e_coli              CAI=0.9148 GC%=48.20 RE=0.00 pass%=100.0
+  full|s_cerevisiae        CAI=0.8478 GC%=41.61 RE=0.00 pass%=100.0
+  full|h_sapiens           CAI=0.9037 GC%=56.05 RE=0.00 pass%=100.0
+  naive|e_coli             CAI=1.0000 GC%=44.60 RE=3.75 pass%=0.0
+  naive|s_cerevisiae       CAI=1.0000 GC%=33.36 RE=2.75 pass%=0.0
+  naive|h_sapiens          CAI=1.0000 GC%=63.88 RE=2.25 pass%=0.0
+
+Wrote /data/shared/codonopt/results/experiment_results.csv
+Wrote /data/shared/codonopt/results/experiment_summary.json
+Wall time: 24.4 s
+
+==============================================================================
+[4] 消融实验：4 种目标函数配置 × 36 = 144 次运行
+==============================================================================
+$ python scripts/run_ablation.py
+[001/144] cai_only e_coli        gfp       s1 CAI=0.9530 GC=0.4020 RE= 0 HP= 7 FAIL
+[002/144] cai_only e_coli        gfp       s2 CAI=0.9523 GC=0.4062 RE= 1 HP= 8 FAIL
+[003/144] cai_only e_coli        gfp       s3 CAI=0.9448 GC=0.4048 RE= 1 HP= 8 FAIL
+[004/144] cai_only e_coli        insulin   s1 CAI=0.9885 GC=0.5455 RE= 5 HP= 8 FAIL
+[005/144] cai_only e_coli        insulin   s2 CAI=0.9891 GC=0.5485 RE= 5 HP= 8 FAIL
+[006/144] cai_only e_coli        insulin   s3 CAI=0.9841 GC=0.5455 RE= 5 HP= 8 FAIL
+[007/144] cai_only e_coli        lysozyme  s1 CAI=0.9757 GC=0.4932 RE= 1 HP= 5 FAIL
+[008/144] cai_only e_coli        lysozyme  s2 CAI=0.9779 GC=0.4775 RE= 0 HP= 5 FAIL
+[009/144] cai_only e_coli        lysozyme  s3 CAI=0.9752 GC=0.4865 RE= 1 HP= 5 FAIL
+[010/144] cai_only e_coli        albumin   s1 CAI=0.8345 GC=0.4604 RE= 2 HP= 7 FAIL
+[011/144] cai_only e_coli        albumin   s2 CAI=0.8406 GC=0.4724 RE= 1 HP= 6 FAIL
+[012/144] cai_only e_coli        albumin   s3 CAI=0.8438 GC=0.4496 RE= 0 HP= 7 FAIL
+[013/144] cai_only s_cerevisiae  gfp       s1 CAI=0.9518 GC=0.2983 RE= 3 HP= 8 FAIL
+[014/144] cai_only s_cerevisiae  gfp       s2 CAI=0.9587 GC=0.3053 RE= 1 HP= 8 FAIL
+[015/144] cai_only s_cerevisiae  gfp       s3 CAI=0.9562 GC=0.3011 RE= 1 HP= 8 FAIL
+[016/144] cai_only s_cerevisiae  insulin   s1 CAI=0.9959 GC=0.3576 RE= 1 HP= 8 FAIL
+[017/144] cai_only s_cerevisiae  insulin   s2 CAI=0.9941 GC=0.3424 RE= 1 HP= 8 FAIL
+[018/144] cai_only s_cerevisiae  insulin   s3 CAI=0.9971 GC=0.3576 RE= 1 HP= 8 FAIL
+[019/144] cai_only s_cerevisiae  lysozyme  s1 CAI=0.9871 GC=0.3311 RE= 1 HP= 5 FAIL
+[020/144] cai_only s_cerevisiae  lysozyme  s2 CAI=0.9811 GC=0.3468 RE= 1 HP= 5 FAIL
+[021/144] cai_only s_cerevisiae  lysozyme  s3 CAI=0.9870 GC=0.3356 RE= 1 HP= 5 FAIL
+[022/144] cai_only s_cerevisiae  albumin   s1 CAI=0.8218 GC=0.3846 RE= 0 HP= 7 FAIL
+[023/144] cai_only s_cerevisiae  albumin   s2 CAI=0.8251 GC=0.3726 RE= 1 HP= 7 FAIL
+[024/144] cai_only s_cerevisiae  albumin   s3 CAI=0.8256 GC=0.3858 RE= 1 HP= 7 FAIL
+[025/144] cai_only h_sapiens     gfp       s1 CAI=0.9516 GC=0.5574 RE= 1 HP= 5 FAIL
+[026/144] cai_only h_sapiens     gfp       s2 CAI=0.9335 GC=0.5476 RE= 0 HP= 5 FAIL
+[027/144] cai_only h_sapiens     gfp       s3 CAI=0.9410 GC=0.5546 RE= 0 HP= 5 FAIL
+[028/144] cai_only h_sapiens     insulin   s1 CAI=0.9888 GC=0.6939 RE= 4 HP= 6 FAIL
+[029/144] cai_only h_sapiens     insulin   s2 CAI=0.9910 GC=0.6909 RE= 4 HP= 5 FAIL
+[030/144] cai_only h_sapiens     insulin   s3 CAI=0.9883 GC=0.6879 RE= 3 HP= 5 FAIL
+[031/144] cai_only h_sapiens     lysozyme  s1 CAI=0.9714 GC=0.6374 RE= 1 HP= 5 FAIL
+[032/144] cai_only h_sapiens     lysozyme  s2 CAI=0.9838 GC=0.6284 RE= 2 HP= 4 FAIL
+[033/144] cai_only h_sapiens     lysozyme  s3 CAI=0.9738 GC=0.6306 RE= 1 HP= 5 FAIL
+[034/144] cai_only h_sapiens     albumin   s1 CAI=0.8549 GC=0.5373 RE= 0 HP= 5 FAIL
+[035/144] cai_only h_sapiens     albumin   s2 CAI=0.8415 GC=0.5282 RE= 1 HP= 6 FAIL
+[036/144] cai_only h_sapiens     albumin   s3 CAI=0.8456 GC=0.5316 RE= 1 HP= 6 FAIL
+[037/144] gc       e_coli        gfp       s1 CAI=0.9064 GC=0.4440 RE= 2 HP= 8 FAIL
+[038/144] gc       e_coli        gfp       s2 CAI=0.9072 GC=0.4342 RE= 2 HP= 7 FAIL
+[039/144] gc       e_coli        gfp       s3 CAI=0.9207 GC=0.4496 RE= 3 HP= 7 FAIL
+[040/144] gc       e_coli        insulin   s1 CAI=0.9701 GC=0.5121 RE= 3 HP= 8 FAIL
+[041/144] gc       e_coli        insulin   s2 CAI=0.9817 GC=0.5212 RE= 4 HP= 8 FAIL
+[042/144] gc       e_coli        insulin   s3 CAI=0.9669 GC=0.5212 RE= 2 HP= 8 FAIL
+[043/144] gc       e_coli        lysozyme  s1 CAI=0.9761 GC=0.5045 RE= 2 HP= 5 FAIL
+[044/144] gc       e_coli        lysozyme  s2 CAI=0.9769 GC=0.5023 RE= 2 HP= 5 FAIL
+[045/144] gc       e_coli        lysozyme  s3 CAI=0.9783 GC=0.4977 RE= 1 HP= 5 FAIL
+[046/144] gc       e_coli        albumin   s1 CAI=0.8436 GC=0.4604 RE= 3 HP= 7 FAIL
+[047/144] gc       e_coli        albumin   s2 CAI=0.8198 GC=0.4678 RE= 0 HP= 6 FAIL
+[048/144] gc       e_coli        albumin   s3 CAI=0.8376 GC=0.4707 RE= 1 HP= 6 FAIL
+[049/144] gc       s_cerevisiae  gfp       s1 CAI=0.7987 GC=0.4118 RE= 1 HP= 6 FAIL
+[050/144] gc       s_cerevisiae  gfp       s2 CAI=0.8078 GC=0.4118 RE= 1 HP= 6 FAIL
+[051/144] gc       s_cerevisiae  gfp       s3 CAI=0.8015 GC=0.4132 RE= 1 HP= 6 FAIL
+[052/144] gc       s_cerevisiae  insulin   s1 CAI=0.9231 GC=0.4182 RE= 1 HP= 5 FAIL
+[053/144] gc       s_cerevisiae  insulin   s2 CAI=0.9267 GC=0.4242 RE= 1 HP= 5 FAIL
+[054/144] gc       s_cerevisiae  insulin   s3 CAI=0.9276 GC=0.4212 RE= 0 HP= 6 FAIL
+[055/144] gc       s_cerevisiae  lysozyme  s1 CAI=0.8985 GC=0.4077 RE= 1 HP= 5 FAIL
+[056/144] gc       s_cerevisiae  lysozyme  s2 CAI=0.9165 GC=0.4032 RE= 1 HP= 5 FAIL
+[057/144] gc       s_cerevisiae  lysozyme  s3 CAI=0.9030 GC=0.4054 RE= 0 HP= 4 PASS
+[058/144] gc       s_cerevisiae  albumin   s1 CAI=0.7629 GC=0.4234 RE= 0 HP= 6 FAIL
+[059/144] gc       s_cerevisiae  albumin   s2 CAI=0.7688 GC=0.4228 RE= 2 HP= 6 FAIL
+[060/144] gc       s_cerevisiae  albumin   s3 CAI=0.7616 GC=0.4222 RE= 2 HP= 5 FAIL
+[061/144] gc       h_sapiens     gfp       s1 CAI=0.9392 GC=0.5490 RE= 2 HP= 6 FAIL
+[062/144] gc       h_sapiens     gfp       s2 CAI=0.9245 GC=0.5434 RE= 0 HP= 5 PASS
+[063/144] gc       h_sapiens     gfp       s3 CAI=0.9201 GC=0.5336 RE= 1 HP= 6 FAIL
+[064/144] gc       h_sapiens     insulin   s1 CAI=0.8919 GC=0.5848 RE= 2 HP= 4 FAIL
+[065/144] gc       h_sapiens     insulin   s2 CAI=0.8865 GC=0.5848 RE= 1 HP= 4 FAIL
+[066/144] gc       h_sapiens     insulin   s3 CAI=0.8910 GC=0.5848 RE= 4 HP= 5 FAIL
+[067/144] gc       h_sapiens     lysozyme  s1 CAI=0.9487 GC=0.5766 RE= 1 HP= 5 FAIL
+[068/144] gc       h_sapiens     lysozyme  s2 CAI=0.9559 GC=0.5901 RE= 1 HP= 3 FAIL
+[069/144] gc       h_sapiens     lysozyme  s3 CAI=0.9476 GC=0.5811 RE= 1 HP= 5 FAIL
+[070/144] gc       h_sapiens     albumin   s1 CAI=0.8502 GC=0.5276 RE= 1 HP= 6 FAIL
+[071/144] gc       h_sapiens     albumin   s2 CAI=0.8383 GC=0.5236 RE= 0 HP= 6 FAIL
+[072/144] gc       h_sapiens     albumin   s3 CAI=0.8316 GC=0.5271 RE= 2 HP= 7 FAIL
+[073/144] gc_re    e_coli        gfp       s1 CAI=0.8966 GC=0.4580 RE= 0 HP= 8 FAIL
+[074/144] gc_re    e_coli        gfp       s2 CAI=0.9149 GC=0.4482 RE= 0 HP= 8 FAIL
+[075/144] gc_re    e_coli        gfp       s3 CAI=0.9102 GC=0.4482 RE= 0 HP= 7 FAIL
+[076/144] gc_re    e_coli        insulin   s1 CAI=0.9615 GC=0.5030 RE= 0 HP= 8 FAIL
+[077/144] gc_re    e_coli        insulin   s2 CAI=0.9616 GC=0.5121 RE= 0 HP= 8 FAIL
+[078/144] gc_re    e_coli        insulin   s3 CAI=0.9489 GC=0.5091 RE= 0 HP= 8 FAIL
+[079/144] gc_re    e_coli        lysozyme  s1 CAI=0.9660 GC=0.5000 RE= 0 HP= 5 PASS
+[080/144] gc_re    e_coli        lysozyme  s2 CAI=0.9763 GC=0.4842 RE= 0 HP= 5 PASS
+[081/144] gc_re    e_coli        lysozyme  s3 CAI=0.9731 GC=0.4797 RE= 0 HP= 5 PASS
+[082/144] gc_re    e_coli        albumin   s1 CAI=0.8428 GC=0.4650 RE= 0 HP= 7 FAIL
+[083/144] gc_re    e_coli        albumin   s2 CAI=0.8418 GC=0.4610 RE= 0 HP= 6 FAIL
+[084/144] gc_re    e_coli        albumin   s3 CAI=0.8359 GC=0.4667 RE= 0 HP= 6 FAIL
+[085/144] gc_re    s_cerevisiae  gfp       s1 CAI=0.8062 GC=0.4104 RE= 0 HP= 4 PASS
+[086/144] gc_re    s_cerevisiae  gfp       s2 CAI=0.8156 GC=0.4090 RE= 0 HP= 6 FAIL
+[087/144] gc_re    s_cerevisiae  gfp       s3 CAI=0.8091 GC=0.4076 RE= 0 HP= 6 FAIL
+[088/144] gc_re    s_cerevisiae  insulin   s1 CAI=0.9124 GC=0.4212 RE= 0 HP= 6 FAIL
+[089/144] gc_re    s_cerevisiae  insulin   s2 CAI=0.9316 GC=0.4182 RE= 0 HP= 8 FAIL
+[090/144] gc_re    s_cerevisiae  insulin   s3 CAI=0.9315 GC=0.4242 RE= 0 HP= 6 FAIL
+[091/144] gc_re    s_cerevisiae  lysozyme  s1 CAI=0.8964 GC=0.4054 RE= 0 HP= 5 PASS
+[092/144] gc_re    s_cerevisiae  lysozyme  s2 CAI=0.8911 GC=0.4009 RE= 0 HP= 4 PASS
+[093/144] gc_re    s_cerevisiae  lysozyme  s3 CAI=0.8983 GC=0.4054 RE= 0 HP= 4 PASS
+[094/144] gc_re    s_cerevisiae  albumin   s1 CAI=0.7652 GC=0.4234 RE= 0 HP= 6 FAIL
+[095/144] gc_re    s_cerevisiae  albumin   s2 CAI=0.7653 GC=0.4239 RE= 0 HP= 6 FAIL
+[096/144] gc_re    s_cerevisiae  albumin   s3 CAI=0.7672 GC=0.4222 RE= 0 HP= 6 FAIL
+[097/144] gc_re    h_sapiens     gfp       s1 CAI=0.9306 GC=0.5336 RE= 0 HP= 6 FAIL
+[098/144] gc_re    h_sapiens     gfp       s2 CAI=0.9413 GC=0.5546 RE= 0 HP= 5 PASS
+[099/144] gc_re    h_sapiens     gfp       s3 CAI=0.9373 GC=0.5448 RE= 0 HP= 5 PASS
+[100/144] gc_re    h_sapiens     insulin   s1 CAI=0.8766 GC=0.5848 RE= 0 HP= 6 FAIL
+[101/144] gc_re    h_sapiens     insulin   s2 CAI=0.8848 GC=0.5818 RE= 0 HP= 7 FAIL
+[102/144] gc_re    h_sapiens     insulin   s3 CAI=0.8726 GC=0.5788 RE= 0 HP= 6 FAIL
+[103/144] gc_re    h_sapiens     lysozyme  s1 CAI=0.9510 GC=0.5878 RE= 0 HP= 4 PASS
+[104/144] gc_re    h_sapiens     lysozyme  s2 CAI=0.9591 GC=0.5923 RE= 0 HP= 5 PASS
+[105/144] gc_re    h_sapiens     lysozyme  s3 CAI=0.9531 GC=0.5856 RE= 0 HP= 4 PASS
+[106/144] gc_re    h_sapiens     albumin   s1 CAI=0.8479 GC=0.5390 RE= 0 HP= 6 FAIL
+[107/144] gc_re    h_sapiens     albumin   s2 CAI=0.8499 GC=0.5276 RE= 0 HP= 7 FAIL
+[108/144] gc_re    h_sapiens     albumin   s3 CAI=0.8399 GC=0.5236 RE= 0 HP= 5 PASS
+[109/144] full     e_coli        gfp       s1 CAI=0.9029 GC=0.4524 RE= 0 HP= 5 PASS
+[110/144] full     e_coli        gfp       s2 CAI=0.8900 GC=0.4510 RE= 0 HP= 5 PASS
+[111/144] full     e_coli        gfp       s3 CAI=0.9011 GC=0.4398 RE= 0 HP= 5 PASS
+[112/144] full     e_coli        insulin   s1 CAI=0.9593 GC=0.5152 RE= 0 HP= 5 PASS
+[113/144] full     e_coli        insulin   s2 CAI=0.9553 GC=0.5242 RE= 0 HP= 4 PASS
+[114/144] full     e_coli        insulin   s3 CAI=0.9513 GC=0.5242 RE= 0 HP= 5 PASS
+[115/144] full     e_coli        lysozyme  s1 CAI=0.9660 GC=0.5000 RE= 0 HP= 5 PASS
+[116/144] full     e_coli        lysozyme  s2 CAI=0.9763 GC=0.4842 RE= 0 HP= 5 PASS
+[117/144] full     e_coli        lysozyme  s3 CAI=0.9731 GC=0.4797 RE= 0 HP= 5 PASS
+[118/144] full     e_coli        albumin   s1 CAI=0.8369 GC=0.4752 RE= 0 HP= 5 PASS
+[119/144] full     e_coli        albumin   s2 CAI=0.8258 GC=0.4701 RE= 0 HP= 5 PASS
+[120/144] full     e_coli        albumin   s3 CAI=0.8394 GC=0.4678 RE= 0 HP= 5 PASS
+[121/144] full     s_cerevisiae  gfp       s1 CAI=0.7972 GC=0.4174 RE= 0 HP= 4 PASS
+[122/144] full     s_cerevisiae  gfp       s2 CAI=0.8137 GC=0.4104 RE= 0 HP= 5 PASS
+[123/144] full     s_cerevisiae  gfp       s3 CAI=0.8061 GC=0.4104 RE= 0 HP= 5 PASS
+[124/144] full     s_cerevisiae  insulin   s1 CAI=0.9286 GC=0.4212 RE= 0 HP= 4 PASS
+[125/144] full     s_cerevisiae  insulin   s2 CAI=0.9221 GC=0.4212 RE= 0 HP= 5 PASS
+[126/144] full     s_cerevisiae  insulin   s3 CAI=0.9289 GC=0.4152 RE= 0 HP= 5 PASS
+[127/144] full     s_cerevisiae  lysozyme  s1 CAI=0.8964 GC=0.4054 RE= 0 HP= 5 PASS
+[128/144] full     s_cerevisiae  lysozyme  s2 CAI=0.8911 GC=0.4009 RE= 0 HP= 4 PASS
+[129/144] full     s_cerevisiae  lysozyme  s3 CAI=0.8983 GC=0.4054 RE= 0 HP= 4 PASS
+[130/144] full     s_cerevisiae  albumin   s1 CAI=0.7613 GC=0.4296 RE= 0 HP= 5 PASS
+[131/144] full     s_cerevisiae  albumin   s2 CAI=0.7682 GC=0.4308 RE= 0 HP= 5 PASS
+[132/144] full     s_cerevisiae  albumin   s3 CAI=0.7623 GC=0.4251 RE= 0 HP= 5 PASS
+[133/144] full     h_sapiens     gfp       s1 CAI=0.9381 GC=0.5406 RE= 0 HP= 4 PASS
+[134/144] full     h_sapiens     gfp       s2 CAI=0.9462 GC=0.5406 RE= 0 HP= 5 PASS
+[135/144] full     h_sapiens     gfp       s3 CAI=0.9371 GC=0.5518 RE= 0 HP= 5 PASS
+[136/144] full     h_sapiens     insulin   s1 CAI=0.8787 GC=0.5848 RE= 0 HP= 5 PASS
+[137/144] full     h_sapiens     insulin   s2 CAI=0.8783 GC=0.5788 RE= 0 HP= 4 PASS
+[138/144] full     h_sapiens     insulin   s3 CAI=0.8881 GC=0.5848 RE= 0 HP= 4 PASS
+[139/144] full     h_sapiens     lysozyme  s1 CAI=0.9510 GC=0.5878 RE= 0 HP= 4 PASS
+[140/144] full     h_sapiens     lysozyme  s2 CAI=0.9591 GC=0.5923 RE= 0 HP= 5 PASS
+[141/144] full     h_sapiens     lysozyme  s3 CAI=0.9531 GC=0.5856 RE= 0 HP= 4 PASS
+[142/144] full     h_sapiens     albumin   s1 CAI=0.8320 GC=0.5259 RE= 0 HP= 5 PASS
+[143/144] full     h_sapiens     albumin   s2 CAI=0.8427 GC=0.5225 RE= 0 HP= 5 PASS
+[144/144] full     h_sapiens     albumin   s3 CAI=0.8400 GC=0.5299 RE= 0 HP= 5 PASS
+
+Ablation summary
+profile        CAI     GC%  GC ok%    RE  HP ok%  pass%
+cai_only    0.9391   47.32    50.0  1.47    41.7    0.0
+gc          0.8919   48.55   100.0  1.44    44.4    5.6
+gc_re       0.8907   48.45   100.0  0.00    36.1   36.1
+full        0.8888   48.62   100.0  0.00   100.0  100.0
+Wall time: 93.8 s
+
+==============================================================================
+[5] 图表与统计汇总
+==============================================================================
+$ python scripts/make_figures.py
+wrote figures/fig01_architecture.png (297 KiB)
+wrote figures/fig02_flowchart.png (325 KiB)
+wrote figures/fig03_cai_comparison.png (186 KiB)
+wrote figures/fig04_gc_compliance.png (141 KiB)
+wrote figures/fig05_re_sites.png (107 KiB)
+wrote figures/fig06_gc_windows.png (306 KiB)
+wrote figures/fig07_convergence.png (285 KiB)
+wrote figures/fig08_ablation.png (209 KiB)
+wrote figures/fig09_runtime.png (114 KiB)
+
+$ python scripts/summarize_results.py
+wrote results/paper_stats.json and results/paper_tables.txt
+## by_method
+method  n  cai_mean  cai_sd  cai_min  cai_max  gc_mean  gc_pass  sites_mean  sites_max  hp_pass  pass_rate  runtime_mean  runtime_total
+  full 36    0.8888  0.0634   0.7613   0.9763   0.4862     1.00      0.0000          0      1.0        1.0        0.6721        24.1966
+ naive 36    1.0000  0.0000   1.0000   1.0000   0.4728     0.25      2.9167          6      0.5        0.0        0.0010         0.0345
+
+## by_host_method
+        host method  n  cai_mean  cai_sd  cai_min  cai_max  gc_mean  gc_pass  sites_mean  sites_max  hp_pass  pass_rate  runtime_mean  runtime_total
+      e_coli   full 12    0.9148  0.0543   0.8258   0.9763   0.4820     1.00        0.00          0     1.00        1.0        0.6780         8.1358
+s_cerevisiae   full 12    0.8478  0.0658   0.7613   0.9289   0.4161     1.00        0.00          0     1.00        1.0        0.6457         7.7486
+   h_sapiens   full 12    0.9037  0.0468   0.8320   0.9591   0.5605     1.00        0.00          0     1.00        1.0        0.6927         8.3122
+      e_coli  naive 12    1.0000  0.0000   1.0000   1.0000   0.4460     0.75        3.75          6     0.25        0.0        0.0010         0.0115
+s_cerevisiae  naive 12    1.0000  0.0000   1.0000   1.0000   0.3336     0.00        2.75          4     0.25        0.0        0.0009         0.0113
+   h_sapiens  naive 12    1.0000  0.0000   1.0000   1.0000   0.6388     0.00        2.25          4     1.00        0.0        0.0010         0.0117
+
+## by_protein_method
+    name method  n  cai_mean  cai_sd  cai_min  cai_max  gc_mean  gc_pass  sites_mean  sites_max  hp_pass  pass_rate  runtime_mean  runtime_total
+     gfp   full  9    0.8814  0.0566   0.7972   0.9462   0.4683   1.0000      0.0000          0   1.0000        1.0        0.7302         6.5722
+ insulin   full  9    0.9212  0.0305   0.8783   0.9593   0.5077   1.0000      0.0000          0   1.0000        1.0        0.5661         5.0948
+lysozyme   full  9    0.9405  0.0330   0.8911   0.9763   0.4935   1.0000      0.0000          0   1.0000        1.0        0.5950         5.3546
+ albumin   full  9    0.8121  0.0344   0.7613   0.8427   0.4752   1.0000      0.0000          0   1.0000        1.0        0.7972         7.1750
+     gfp  naive  9    1.0000  0.0000   1.0000   1.0000   0.4314   0.0000      1.6667          3   0.3333        0.0        0.0009         0.0079
+ insulin  naive  9    1.0000  0.0000   1.0000   1.0000   0.5303   0.3333      3.3333          5   0.3333        0.0        0.0004         0.0037
+lysozyme  naive  9    1.0000  0.0000   1.0000   1.0000   0.4760   0.3333      2.3333          3   1.0000        0.0        0.0005         0.0049
+ albumin  naive  9    1.0000  0.0000   1.0000   1.0000   0.4536   0.3333      4.3333          6   0.3333        0.0        0.0020         0.0180
+
+## ablation_by_profile
+profile_name  n  cai_mean  cai_sd  cai_min  cai_max  gc_mean  gc_pass  sites_mean  sites_max  hp_pass  pass_rate  runtime_mean  runtime_total
+    cai_only 36    0.9391  0.0612   0.8218   0.9971   0.4732      0.5      1.4722          5   0.4167     0.0000        0.7035        25.3270
+          gc 36    0.8919  0.0652   0.7616   0.9817   0.4855      1.0      1.4444          4   0.4444     0.0556        0.6741        24.2659
+       gc_re 36    0.8907  0.0617   0.7652   0.9763   0.4845      1.0      0.0000          0   0.3611     0.3611        0.6047        21.7701
+        full 36    0.8888  0.0634   0.7613   0.9763   0.4862      1.0      0.0000          0   1.0000     1.0000        0.6190        22.2852
+
+==============================================================================
+[6] 命令行接口演示（GFP，E. coli，seed=42）
+==============================================================================
+$ codonopt optimize -i examples/gfp.fasta -o outputs/demo_gfp --host e_coli --seed 42 --iterations 8000
+CodonOpt 1.0.0: 1 protein(s), 1 host(s), 1 method(s), seed=42
+  sequence           host          method  metrics
+  gfp                e_coli        full  CAI=0.9096 GC=43.84% RE= 0 HP= 5 win= 0 PASS   0.80s
+Done: 1 run(s) in 0.8s
+Summary CSV: outputs/demo_gfp/summary.csv
+Combined FASTA: outputs/demo_gfp/optimized_sequences.fasta
+exit code: 0
+
+$ cat outputs/demo_gfp/summary.csv
+run_id,name,protein_length,cds_length,host,method,profile,seed,iterations,runtime_s,cai,gc,gc_in_range,gc_window_min,gc_window_max,gc_window_violations,restriction_sites_total,restriction_site_types,restriction_sites_detail,longest_homopolymer,homopolymer_ok,initial_score,final_score,repair_moves,constraints_satisfied
+gfp|e_coli|full|42,gfp,238,714,e_coli,full,full,42,8000,0.7972,0.909563,0.438375,1,0.4,0.522222,0,0,0,,5,1,-132.977465,0.909563,0,1
+
+==============================================================================
+[7] 关键产物 SHA-256 校验
+==============================================================================
+4e2d0ced9a49395d045e99116a261b5fd9f7cb84693e589c372f352194e019fd  results/experiment_results.csv
+c2a0645a860be20966faa45984acce1a3d88f91e1fa0a2b66729edb33e5b1f78  results/experiment_summary.json
+f8e685b5ed6933bd2eb25a3a3ed4df1a69ced78ad363cbc134aaf67ccb78a476  results/ablation_results.csv
+ab9e0ce9e60173446349e9cc0721f08c2a3170b549b5a9073d821387c0d8045b  results/ablation_summary.json
+d63ffaa2202dd2a4796b128faebbc6e96654466a8360f24621a5c87626da0acc  results/paper_stats.json
+862e30ca3796375eb99abadf1c07ea27bb9e33e1dd2926d9aa42cf67bb91101e  figures/fig01_architecture.png
+33a2190fd66304ce3afe67a6177073a2e3fc854469dec1d4143d7da522294426  figures/fig02_flowchart.png
+043000f4dce32c15dbab1f8de1197c806dc49d68d68aafe878f63e5c2f66a0d2  figures/fig03_cai_comparison.png
+1f5acca4cf616616969adfa23c90a5be46d26ed14ebd1c97d773e83086f6707a  figures/fig04_gc_compliance.png
+97c3a87a940fa61ada8ba87575b9700b39dcf7543523b97a98ec7af540f37bbc  figures/fig05_re_sites.png
+cfec374c70e6110a729054a0cca44a00ad7fbd5b675599c5cfaf9ef739eea402  figures/fig06_gc_windows.png
+7d78042df5237d7355137feb8be517fdbcdf233e7af88c77158dd89904400b98  figures/fig07_convergence.png
+70711d40d4ca47b02cc9ca7bb1f56730a6e4b70d2b3de25fede4f3659f019c8b  figures/fig08_ablation.png
+c7fbd7c3a871eb0ef83deaa980834f0627df8e02b7d6620521bbb953c0d263e6  figures/fig09_runtime.png
+d647eb9360497ba9590e5b137120fce4254f63f3c0fa1f82d9336f6d5054eb5c  screenshots/web_home.png
+46394b754e8522bed4e205d152779206daa4f1a20397d39d57d0d5988f92b18a  screenshots/web_result.png
+af425362104b2b6589ae061fb2d6f606062264280aea38a2fddc1f26f4addf0d  screenshots/web_chart.png
+9d7da515bdff223fcaf8d507ccf536d9f68c328c91afe66e3ca215fad700028c  screenshots/web_sequence.png
+
+==============================================================================
+[8] 结果核对摘要（由脚本从 CSV 重新计算）
+==============================================================================
+wrote results/paper_stats.json and results/paper_tables.txt
+## by_method
+method  n  cai_mean  cai_sd  cai_min  cai_max  gc_mean  gc_pass  sites_mean  sites_max  hp_pass  pass_rate  runtime_mean  runtime_total
+  full 36    0.8888  0.0634   0.7613   0.9763   0.4862     1.00      0.0000          0      1.0        1.0        0.6721        24.1966
+ naive 36    1.0000  0.0000   1.0000   1.0000   0.4728     0.25      2.9167          6      0.5        0.0        0.0010         0.0345
+
+## by_host_method
+        host method  n  cai_mean  cai_sd  cai_min  cai_max  gc_mean  gc_pass  sites_mean  sites_max  hp_pass  pass_rate  runtime_mean  runtime_total
+      e_coli   full 12    0.9148  0.0543   0.8258   0.9763   0.4820     1.00        0.00          0     1.00        1.0        0.6780         8.1358
+s_cerevisiae   full 12    0.8478  0.0658   0.7613   0.9289   0.4161     1.00        0.00          0     1.00        1.0        0.6457         7.7486
+   h_sapiens   full 12    0.9037  0.0468   0.8320   0.9591   0.5605     1.00        0.00          0     1.00        1.0        0.6927         8.3122
+      e_coli  naive 12    1.0000  0.0000   1.0000   1.0000   0.4460     0.75        3.75          6     0.25        0.0        0.0010         0.0115
+s_cerevisiae  naive 12    1.0000  0.0000   1.0000   1.0000   0.3336     0.00        2.75          4     0.25        0.0        0.0009         0.0113
+   h_sapiens  naive 12    1.0000  0.0000   1.0000   1.0000   0.6388     0.00        2.25          4     1.00        0.0        0.0010         0.0117
+
+## by_protein_method
+    name method  n  cai_mean  cai_sd  cai_min  cai_max  gc_mean  gc_pass  sites_mean  sites_max  hp_pass  pass_rate  runtime_mean  runtime_total
+     gfp   full  9    0.8814  0.0566   0.7972   0.9462   0.4683   1.0000      0.0000          0   1.0000        1.0        0.7302         6.5722
+ insulin   full  9    0.9212  0.0305   0.8783   0.9593   0.5077   1.0000      0.0000          0   1.0000        1.0        0.5661         5.0948
+lysozyme   full  9    0.9405  0.0330   0.8911   0.9763   0.4935   1.0000      0.0000          0   1.0000        1.0        0.5950         5.3546
+ albumin   full  9    0.8121  0.0344   0.7613   0.8427   0.4752   1.0000      0.0000          0   1.0000        1.0        0.7972         7.1750
+     gfp  naive  9    1.0000  0.0000   1.0000   1.0000   0.4314   0.0000      1.6667          3   0.3333        0.0        0.0009         0.0079
+ insulin  naive  9    1.0000  0.0000   1.0000   1.0000   0.5303   0.3333      3.3333          5   0.3333        0.0        0.0004         0.0037
+lysozyme  naive  9    1.0000  0.0000   1.0000   1.0000   0.4760   0.3333      2.3333          3   1.0000        0.0        0.0005         0.0049
+ albumin  naive  9    1.0000  0.0000   1.0000   1.0000   0.4536   0.3333      4.3333          6   0.3333        0.0        0.0020         0.0180
+
+## ablation_by_profile
+profile_name  n  cai_mean  cai_sd  cai_min  cai_max  gc_mean  gc_pass  sites_mean  sites_max  hp_pass  pass_rate  runtime_mean  runtime_total
+    cai_only 36    0.9391  0.0612   0.8218   0.9971   0.4732      0.5      1.4722          5   0.4167     0.0000        0.7035        25.3270
+          gc 36    0.8919  0.0652   0.7616   0.9817   0.4855      1.0      1.4444          4   0.4444     0.0556        0.6741        24.2659
+       gc_re 36    0.8907  0.0617   0.7652   0.9763   0.4845      1.0      0.0000          0   0.3611     0.3611        0.6047        21.7701
+        full 36    0.8888  0.0634   0.7613   0.9763   0.4862      1.0      0.0000          0   1.0000     1.0000        0.6190        22.2852
+
+END OF LOG

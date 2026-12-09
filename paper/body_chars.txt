@@ -1,0 +1,7 @@
+docx=邱宇翔_102400326_基于多目标优化的密码子优化工具CodonOpt的设计与实现.docx
+pdf=邱宇翔_102400326_基于多目标优化的密码子优化工具CodonOpt的设计与实现.pdf
+body_cjk_chars=15241
+headings_level1=10
+headings_level2=35
+references=29
+reference_order=ikemura1985,plotkin2011,sharp1987,welch2009,angov2011,quax2015,sorensen1989,duret2000,zhou2016,komar2007,gustafsson2004,angov2008,mauro2014,fuglsang2003,hoover2002,jayaraj2005,puigbo2007,cool2014,dnachisel2020,nakamura2000,kazusa,kirkpatrick1983,gbt7714,sharp1986,uniprot2023,numpy2020,mckinney2010,matplotlib2007,streamlit
